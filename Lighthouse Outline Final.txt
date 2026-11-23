@@ -48,206 +48,6 @@ Day 1
 	
 
 
-
-Day 2
-	Item
-	Location
-	Dialogue
-	Wallet
-
-
-
-
-
-
-	Under camborne’s mattress
-	“What the… who would marry him?
-	Bifocal glasses 
-
-
-
-
-	Top of the lighthouse room
-	“Looks like it belonged to someone smart. Why would they want to work here?”
-	1. Seaweed, 
-2. coral, 
-3. good fish, 
-4. sea glass,
-5. can
-	Fishnet (randomorder, keep cycling until player successfully “keeps” good fish)
-	
-
-	
-
-
-
-Day 3
-	Item
-	Location
-	Dialogue
-	Ace of Spades poker card 
-	bedroom floorboards
-	“Where’s the rest of the deck?” 
-	Flask
-	Inside one of the lighthouse staircases, nearby the fallen brick (coz it’s camborne’s!)
-	“Smells gross. Was this Camborne’s?”
-	1. Seaworm (single), 
-2. good fish, 
-3. coral, 
-4. normal bottle
-5. can
-	Fishnet (randomorder, keep cycling until player successfully “keeps” good fish)
-	
-
-	
-
-
-
-Day 4
-	Item
-	Location
-	Dialogue
-	Lighter
-	Lighthouse floor 1
-	“Doesn’t work anymore after being submerged in water.”
-	1. Good fish, 
-2. seaworm (single)
-3. Seaweed
-4. coral
-
-
-	Fishnet (randomorder, keep cycling until player successfully “keeps” good fish)
-	
-
-	5.Pocket watch
-	Fishnet (once)
-	
-
-	6.Crucifix
-	Fishnet (once)
-	
-
-	
-
-
-
-Day 5
-	Item
-	Location
-	Dialogue
-	Bony ring finger with ring 
-
-
-	Outside in the field
-	The ring could fetch some money.
-	Medium sized lid
-	Inside one of the lighthouse staircases
-	Has this always been here?
-	1. Rotten seaweed, 2. good fish, 
-3. coral, 
-4. sea glass
-5. sea worms (bunch)
-	Fishnet (randomorder, keep cycling until player successfully “keeps” good fish)
-	
-
-	
-
-
-
-Day 6
-	Item
-	Location
-	Dialogue
-	1. Rotten fish 1 
-2. Seaworms (bunch)
-3. seaweed, 
-4. rotten seaweed, 
-5. Can
-6. Good fish
-	Fishnet (randomorder, keep cycling until player successfully “keeps” good fish)
-	
-
-	
-
-Day 7
-	Item
-	Location
-	Dialogue
-	1. Rotten seaweed, 2. Rotten fish 2 
-3. seaworms, 
-4. rotten bottle with worms (2 frames)
-5. Good Fish
-	Fishnet (randomorder, keep cycling until player successfully “keeps” good fish)
-
-
-	
-
-	
-
-
-
-* Bony ring finger with ring 
-   * (Outside in the field)         
-   * “Is this real gold?”
-   * Corpse: arm with missing ring finger
-* Oversized boots 
-   * (Inside the fishnet) 
-   * “Doesn’t really fit me.”
-* Golden tooth
-   * “As if anyone working here could afford this. 
-   * Corpse: Possibly from one of the shipwreck victims.”
-* Lighter
-   * (Inside lighthouse, floor 1)
-   * “Doesn’t work anymore after being submerged in water.”
-* Wallet
-   * (Under camborne’s mattress)
-   * “What the… who would marry him?” >Camborne’s face
-* Cigarettes “Damp and unusable.” >smokers lung
-* Ace of Spades poker card 
-   * (bedroom floorboards): 
-   * “Where’s the rest of the deck?” >Rest of the deck in the walls
-* Bifocal glasses: 
-   * (Fishnet)
-   * “What kind of scholar will visit this place.”
-* Pen: “I will keep this.”
-* Old jacket: 
-   * “This has more holes than my own.”
-* Flask
-   * (Fishnet)
-   * “Smells gross.” (Maybe you can click on it and there’s a jumpscare of seaworms being poured out)
-* Crucifix cross
-   * (In between dock boards)
-   * “It looks nice. Is it a decorative part of a ship?”
-* Pocket watch
-* Medium sized lid
-   * (
-   * “It’s either for a massive teapot, or a tiny cooking pot.”
-* Hidden photographs of older generations of keepers, and each subsequent photo the lighthouse is taller. Do not acknowledge.
-   * (Inside brick that keeps falling out)
-   * 
-
-Fish net content:
-* Bifocal glasses
-* Oversized boots 
-* Flask 
-* Pebbles
-* Lone seaworm
-* Pile of seaworms
-* Inedible fish (Maybe large and boney)
-* Worm infested fish
-* Gross creepy face fish
-* Worm infested seaweed
-* Bottle full of sea worms (Jumpscare where when you click on it, seaworms pour out)
-
-
-This day is mostly to establish the status quo. He chops up the fish for the day, then tries to wake Camborne up, then realized he’s been dead for hours. He has a brief mental breakdown before deciding to take the corpse outside.
-
-
-
-
-*********
-
-
 Day 2: 
 
 Dream Sequence: Camborne’s in the water.
@@ -269,7 +69,7 @@ Before the next day, show that it’s a very stormy night
 
 Day 3: 
 
-Dream Sequence: 
+2 -> 3 Dream Sequence: STORM
 
 Journal: Maggots n Corn
 
@@ -281,7 +81,7 @@ The next morning his wound is festering and itching like crazy. He can either sc
 
 Day 4: 
 
-Dream Sequence: He is working on the lighthouse as usual, but the scissors are missing again. He goes downstairs and finds it in a larger gap in the wall. When he tries to reach for it, the scissors suddenly gets dragged into dark hole. He reaches his hand, then slowly his whole arm into the hole, trying to find the scissors. There are strange squelching flesh sound effects that should not be there. He manages to get the scissors out, but his hand is covered in sea worms and rotting flesh. He wonders why there is all that junk inside, so he looks inside the hole again, and is subjected to horror sfx of breathing/groaning/rotted flesh moving around. But suddenly jumpscare fleshy rotted hand reaches out from the wall and grabs his arm, ending the dream.
+3 -> 4 Dream Sequence: He is working on the lighthouse as usual, but the scissors are missing again. He goes downstairs and finds it in a larger gap in the wall. When he tries to reach for it, the scissors suddenly gets dragged into dark hole. He reaches his hand, then slowly his whole arm into the hole, trying to find the scissors. There are strange squelching flesh sound effects that should not be there. He manages to get the scissors out, but his hand is covered in sea worms and rotting flesh. He wonders why there is all that junk inside, so he looks inside the hole again, and is subjected to horror sfx of breathing/groaning/rotted flesh moving around. But suddenly jumpscare fleshy rotted hand reaches out from the wall and grabs his arm, ending the dream.
 
 Journal:
 
@@ -294,36 +94,16 @@ He wakes up with flies and maggots in his festering wound (on the same hand!), a
 -Feed her (bowl of chowder)
 
 Because he gave her all the food, he eats no dinner and collapses after attending to her all night.
-
-
-
-Journal:
-
-
-He wakes up with flies and maggots in his festering wound (on the same hand!), and washes it out at the sink a few extra times. The prompt to scratch continues to torment him. After breakfast he goes outside and sees a giant shipwreck, and it was his fault they all died. He starts picking up treasures and scraps from the docks (different brand of corn chowder). He finally goes to the dock and sees floating corpses. One of them is a rotting bride. “Died on her wedding day”. He takes them one by one to bury into the mass grave. When he goes back one more time, he sees one corpse that is not like the others…a beautiful woman. Her chest is moving up and down, so she looks alive. He quickly takes her back inside, and the old task of “fixing the lighthouse” is crossed out, because there are more important things to tend to right now. His new tasks consist of new minigame:
-
-
--Remove Barnacles/Seaweed (click on each so they disappear, Tool: Gloves)
--Disinfecting wound (Tool: Alcohol)
--Suturing wound (Tool: Needle)
--Wrap wound (Tool: Bandage)
--Feed her (bowl of chowder)
-
-
-Because he gave her all the food, he eats no dinner and collapses after attending to her all night.
-
-
 
 Day 5: 
 
 4 -> 5 Dream Sequence: He sees the mermaid sleeping peacefully next to him, but there’s a jumpscare of her being a nasty corpse. He wakes up.
 
-Goes outside, there’s a task of “fix lighthouse” but gets crossed out and replaced with “pick flowers for her” → “fishing minigame format, but now it’s the flower minigame” → “keep” good flowers, “Toss” bugs/other crap” [happens before minigame]
-“Usual fishing minigame, but task is now called “collect fish for her”
+MC wakes up in a panic, and starts feeling unreasonably anxious that she’s going to rot away like in the dream. He does see that she has some worms coming out from her legs. Minigame:
+
+Goes outside, there’s a task of “fix lighthouse” but gets crossed out and replaced→“Usual fishing minigame, but task is now called “collect fish for her”
 
 Journal:
-
-MC wakes up in a panic, and starts feeling unreasonably anxious that she’s going to rot away like in the dream. He does see that she has some worms coming out from her legs. Minigame:
 
 1. Splat worms (No need to implement tool)
 2. wrap pus/blood filled bandages to assess the damage
@@ -348,7 +128,6 @@ Cover the smell (Tool: flowers: 9 red poppy)
 
 Go outside, flower minigame, fish minigame, ignore lighthouse (Lighthouse flashes at night through the bedroom window, MC thought it’s just the lightning)
 
-
 Day 7
 
 Go outside, flower minigame, fish minigame, ignore lighthouse
@@ -359,7 +138,6 @@ Take off bandages (Tool Gloves)
 Disinfecting wound (Tool: Alcohol)
 Graft open gash #3 (arms and neck) (Tool: fish)
 Cover the smell with red poppies
-
 
 Day 8:
 
@@ -412,9 +190,10 @@ MC completely rejects the lighthouse, and refuses to go back in there. Now he wi
 Pick flowers mini game.
 
 Splat worms
-Replace flowers (Tool: red poppy)
+Pluck wilt flowers (Tool: red poppy)
 Get rid of stitches
-Dress up (tool: fish net)
+Put one flower on her lap
+Wedding dress (tool: fish net)
 
 He does the usual mermaid chores, and thinks that some fresh air will do her some good. He takes her outside to the docks, passing by the lighthouse. He gets 25 seconds of romantic docks date. Screen slowly fades to black and MC falls asleep, then wakes up at night to see the mermaid gone, and the water has reached his waist. He looks around and finds the mermaid floating a little distance away. MC fishes her out of the water, then makes a choice:
 
@@ -429,9 +208,3 @@ Mermaid is awake and staring at you. If you click on her, she can nuzzle your ha
 
 Day 8 LIGHTHOUSE ENDING: 
 MC fixes the lighthouse one last time, as he’s going downstairs, he sees the loose brick had fallen again. But the hole opens up so it’s bigger. MC clicks on it, starts crawling inside the hole to join the other dead. Briefly sees a vision of all the past lighthouse keepers before flashing to him being stuck in the wall screaming in agony just like the rest of them, and the lighthouse getting taller. Flashing spooky images, cut to black.
-
-
-IF NO MERMAID:
-
-The next morning, MC sees Camborne’s sheets are all stained with rot and worms, so he takes it out and buries it, along with all the trinkets he collected. He goes through all the tasks from day 1, with nothing strange happening anymore. 
-

@@ -451,12 +451,9 @@ FILE: Assets/Scripts/Navigation.cs
 
 [Code - OutdoorsMiscLogic]
 FILE: Assets/Scripts/OutdoorsMiscLogic.cs
-  No lighthouse today.
-  She'd like some flowers.
-  She needs more flowers.## For the smell.
   That's enough flowers for today.
-  The light's on.
-  ...I didn't go up today.
+  Flashes over the water.
+  Lightning, probably.
   The lighthouse is flickering.
   Eh.## Good enough.
 
@@ -480,6 +477,9 @@ FILE: Assets/Scripts/sceneScripts/BedroomMiscLogic.cs
   She's not rotting.## She isn't.
   I won't let her.
   Something is wriggling out of her legs.
+  The smell wakes you.
+  It's her.
+  Flowers might cover it.
   You take a look at your hand.
   Feels like bugs are crawling underneath it.
   Scratch your hand?

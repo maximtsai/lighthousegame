@@ -95,13 +95,14 @@ public class Navigation : MonoBehaviour
         }
 
         // Days 5 and 6: once she's tended, the outdoor chores for her come before heading back in
-        // (weather, her flowers, her fish, in task-list order). Before she's tended he can go in to her.
+        // (weather, her fish, in task-list order; Day 6's flowers are already picked by then). Before
+        // she's tended he can go in to her.
         if (Day5.CareTreated)
         {
             string unfinished = null;
             if (!GameState.Get<bool>("recorded_weather"))
                 unfinished = "Weather first.";
-            else if (!Day5.FlowersPicked)
+            else if (Day5.IsFlowerDay && !Day5.FlowersPicked)
                 unfinished = Day5.FlowersFirstLine;
             else if (!GameState.Get<bool>("gathered_fish"))
                 unfinished = "Her fish first.";

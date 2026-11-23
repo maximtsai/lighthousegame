@@ -47,7 +47,7 @@ public class MermaidMinigame : MonoBehaviour
 
     [Header("Timing")]
     [Tooltip("Lets the task bar animate in before the tray comes up.")]
-    [SerializeField] private float startDelay = 0.9f;
+    [SerializeField] private float startDelay = 0.3f;
     [Tooltip("Breath between finishing a phase and the next task appearing.")]
     [SerializeField] private float phaseGap = 0.9f;
 
@@ -238,7 +238,7 @@ public class MermaidMinigame : MonoBehaviour
             return;
         }
 
-        // Day 6: no flowers kept for her on Day 5 means nothing to place, so the step is skipped
+        // Day 6: no flowers kept for her that morning means nothing to place, so the step is skipped
         if (LimitFlowersToSupply(phase) == 0)
         {
             if (!string.IsNullOrEmpty(phase.taskId))
@@ -303,7 +303,7 @@ public class MermaidMinigame : MonoBehaviour
         else Finish();
     }
 
-    // Day 6: she gets one spot covered for each flower he kept for her in the field on Day 5. The
+    // Day 6: she gets one spot covered for each flower he kept for her in the field that morning. The
     // rest stay bare. Returns how many targets the phase is left with.
     private int LimitFlowersToSupply(Phase phase)
     {

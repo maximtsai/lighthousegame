@@ -24,7 +24,6 @@ public class BedroomMiscLogic : MonoBehaviour
     private const string Day6FlashSeenKey = "day6_lighthouse_flash_seen";
     // At or below this the Day 6 flash comes in red. Same cut-off as the mirror's two lowest lines.
     private const int LowSanity = 0;
-    private const string Day6NoFlowersChargedKey = "day6_no_flowers_charged";
 
     void Start()
     {
@@ -184,13 +183,12 @@ public class BedroomMiscLogic : MonoBehaviour
                 MessageBus.Instance.Publish("AddTaskString", "generic/go_to_sleep");
                 break;
             case 5:
-                // Her first, then the routine. "Do Your Job" is swapped for her flowers once he's
-                // outside (OutdoorsMiscLogic), and the fish are for her today.
+                // Her first, then the routine. "Do Your Job" is swapped for collecting fish for her
+                // once he's outside (OutdoorsMiscLogic).
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_tend_her");
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_breakfast");
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_weather");
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_work");
-                MessageBus.Instance.Publish("AddTaskString", "generic/task_fish_her");
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_dinner");
                 MessageBus.Instance.Publish("AddTaskString", "generic/go_to_sleep");
                 // The dream of her rotting beside him, then waking to find her still there. After a
@@ -213,41 +211,22 @@ public class BedroomMiscLogic : MonoBehaviour
                     Day5Dream.Play(mermaidOnBedNight, day5DreamCorpse, wake);
                 break;
             case 6:
-                // Same shape as Day 5: her first, flowers instead of the lighthouse (swapped in by
-                // OutdoorsMiscLogic), the fish are for her
-                MessageBus.Instance.Publish("AddTaskString", "generic/task_tend_her");
+                // Like Day 5, but her flowers come first: picked in the field, then put on her at the
+                // end of the treatment to cover the smell. "Do Your Job" is swapped for collecting fish
+                // for her once he's outside (OutdoorsMiscLogic), landing after her treatment.
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_breakfast");
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_weather");
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_work");
-                MessageBus.Instance.Publish("AddTaskString", "generic/task_fish_her");
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_flowers");
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_tend_her");
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_dinner");
                 MessageBus.Instance.Publish("AddTaskString", "generic/go_to_sleep");
-                // Kept no flowers for her yesterday (FlowerMinigame.KeptKey on Day 5): nothing to cover
-                // the smell, and he knows whose fault that is
-                bool noFlowers = Day5.NoFlowersOnHer;
-                List<string> wakeLines = new List<string>
+                DialogueManager.ShowDialogueFromText(new string[]
                 {
                     "The smell wakes you.",
-                    "It's her."
-                };
-                if (noFlowers)
-                {
-                    wakeLines.Add("No flowers to cover it.");
-                    wakeLines.Add("Should've picked some.");
-                }
-                wakeLines.Add("She needs me.");
-                Dialogue wakeDialogue = DialogueManager.ShowDialogueFromText(wakeLines.ToArray());
-                // Only charged once: Continue replays the morning from the day-start save
-                if (noFlowers && !GameState.Get<bool>(Day6NoFlowersChargedKey, false))
-                {
-                    wakeDialogue.onDialogueEnd.AddListener(() =>
-                    {
-                        GameState.Set(Day6NoFlowersChargedKey, true);
-                        SaveManager.SaveFlag(Day6NoFlowersChargedKey, true);
-                        MessageBus.Instance.Publish("FloatText", 0f, 0.3f, "-SANITY", "purple");
-                        MessageBus.Instance.Publish("PlusSanity", -1);
-                    });
-                }
+                    "It's her.",
+                    "Flowers might cover it."
+                });
                 break;
             case 7:
                 break;

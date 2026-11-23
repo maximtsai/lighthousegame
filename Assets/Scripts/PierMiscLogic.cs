@@ -65,6 +65,12 @@ public class PierMiscLogic : MonoBehaviour
         AudioClip clipToPlay = (isRaining && rainLoop != null) ? rainLoop : finishLoop;
         StartCoroutine(PlaySoundDelayedRoutine(clipToPlay, 0.35f, true, 0.001f));
 
+        // The fish net is its own layer over the day dock (in front of anything floating). The night
+        // dock is a different, closer view, so it isn't there at night.
+        Transform fishNet = dockBackground != null ? dockBackground.transform.Find("fish net") : null;
+        if (fishNet != null)
+            fishNet.gameObject.SetActive(!GameState.Get<bool>("is_nighttime", false));
+
         // Day 3: checking the fish traps after the lighthouse is fixed
         if (GameState.Get<int>("day") == 3
             && GameState.Get<bool>("lighthouse_fixed", false)

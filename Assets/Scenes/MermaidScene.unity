@@ -2380,7 +2380,7 @@ MonoBehaviour:
   tray: {fileID: 533935783}
   miscObjectClick: {fileID: 1514359593}
   alcoholPour: {fileID: 910011013}
-  startDelay: 0.9
+  startDelay: 0.3
   phaseGap: 0.9
   comboSemitones: 0.5
   comboSteps: 3
@@ -7696,7 +7696,7 @@ MonoBehaviour:
   tray: {fileID: 1700000523}
   miscObjectClick: {fileID: 1514359593}
   alcoholPour: {fileID: 910011013}
-  startDelay: 0.9
+  startDelay: 0.3
   phaseGap: 0.9
   comboSemitones: 0.5
   comboSteps: 3
@@ -45443,7 +45443,7 @@ MonoBehaviour:
   tray: {fileID: 957623491}
   miscObjectClick: {fileID: 1514359593}
   alcoholPour: {fileID: 910011013}
-  startDelay: 0.9
+  startDelay: 0.3
   phaseGap: 0.9
   comboSemitones: 0.5
   comboSteps: 3
@@ -65621,7 +65621,7 @@ MonoBehaviour:
   tray: {fileID: 2003654331}
   miscObjectClick: {fileID: 1514359593}
   alcoholPour: {fileID: 910011013}
-  startDelay: 0.9
+  startDelay: 0.3
   phaseGap: 0.9
   comboSemitones: 0.5
   comboSteps: 3

@@ -50,11 +50,14 @@ public class MiscObjectClick : MonoBehaviour
             return;
         }
 
-        // Days 5 and 6: the worms first thing, then she rests while he sees to the rest of the day for her
+        // Days 5 and 6: the worms first thing (on Day 6, once her flowers are picked to finish with),
+        // then she rests while he sees to the rest of the day for her
         if (Day5.IsCareDay)
         {
             if (Day5.CareTreated)
                 DialogueManager.ShowDialogueFromText(NightBesideHerLines());
+            else if (Day5.IsFlowerDay && !Day5.FlowersPicked)
+                DialogueManager.ShowDialogueFromText(new string[] { Day5.FlowersFirstLine });
             else if (GameState.Get<int>(Day5.FishSetAsideKey, 0) == GameState.Get<int>("day") - 1)
             {
                 // The skin fish he set aside at the net yesterday goes into this morning's graft
@@ -506,9 +509,9 @@ public class MiscObjectClick : MonoBehaviour
         {
             // Days 5 and 6: the net waits on her, not on the lighthouse
             DialogueManager.ShowDialogueFromText(new string[] { Day5.HerFirstLine });
-		} else if (Day5.IsCareDay && !Day5.FlowersPicked)
+		} else if (Day5.IsFlowerDay && !Day5.FlowersPicked)
         {
-            // ...and her flowers are picked in the morning, before the fish
+            // ...and on Day 6 her flowers come before that
             DialogueManager.ShowDialogueFromText(new string[] { Day5.FlowersFirstLine });
 		} else if (!Day4Beach.WorkDone)
         {

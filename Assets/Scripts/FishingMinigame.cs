@@ -231,8 +231,8 @@ public class FishingMinigame : MonoBehaviour
                 DialogueManager.ShowDialogueFromText(new string[] { Day5.HerFirstLine });
                 return;
             }
-            // ...and her flowers are picked in the morning, before the fish
-            if (Day5.IsCareDay && !Day5.FlowersPicked)
+            // ...and on Day 6 her flowers come before that
+            if (Day5.IsFlowerDay && !Day5.FlowersPicked)
             {
                 DialogueManager.ShowDialogueFromText(new string[] { Day5.FlowersFirstLine });
                 return;

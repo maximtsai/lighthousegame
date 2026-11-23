@@ -3,16 +3,18 @@ using UnityEngine;
 /// <summary>
 /// Day 5 state shared between scenes. She's in Camborne's bed with worms coming out of her legs:
 /// tending to her comes first (MermaidScene's Day 5 treatment), then the day is spent on her
-/// instead of the lighthouse. The work task gets swapped for picking her flowers the first time he
-/// steps outside, the fish are collected for her, and the lighthouse door stays shut all day.
+/// instead of the lighthouse. The work task gets swapped for collecting fish for her the first time
+/// he steps outside, and the lighthouse door stays shut all day.
 /// </summary>
 public static class Day5
 {
     public const int Day = 5;
-    // Day 6 goes the same way (with Day 6's own treatment in MermaidScene): her first, flowers
-    // instead of the lighthouse, fish for her. The "care day" members below cover both days.
+    // Day 6 goes the same way (with Day 6's own treatment in MermaidScene), except that it starts
+    // with picking her flowers: the treatment ends by covering the smell with them. The "care day"
+    // members below cover both days.
     public const int LastCareDay = 6;
-    // Set once "Do Your Job" has been crossed off for "Pick Flowers For Her" (one key per day)
+    public const int FlowerDay = 6;
+    // Set once "Do Your Job" has been crossed off for "Collect Fish For Her" (one key per day)
     public static string WorkReplacedKey => $"day{GameState.Get<int>("day")}_work_replaced";
     // Set (and written into the save) once the dream's scare has played, so Continue doesn't replay it
     public const string DreamSeenKey = "day5_dream_seen";
@@ -20,7 +22,7 @@ public static class Day5
     public const string TendHerFirstLine = "She needs tending first.";
     // The fish net before she's been tended on Days 5 and 6
     public const string HerFirstLine = "Her first.";
-    // The fish net before her flowers are picked on Days 5 and 6
+    // Day 6: her treatment, the fish net and heading back in all wait on her flowers
     public const string FlowersFirstLine = "Her flowers first.";
 
     // The day the skin fish was last set aside for her at the fish net. The next morning's
@@ -28,12 +30,12 @@ public static class Day5
     public const string FishSetAsideKey = "fish_set_aside_day";
     // Bedroom exits are shut until she's tended; the first try gets its own line
     public const string LeaveBlockedKey = "day5_tried_to_leave";
-    // FlowerMinigame.KeptKey as it was on Day 5: how many flowers he kept for her. The field has 10
-    // (7 healthy, 3 with bugs), and Day 6's treatment has 10 spots to put them, one each.
-    public const string FlowersKeptKey = "flowers_day5_kept";
-    // Day 6: none of Day 5's flowers were kept, so nothing went on her
-    public static bool NoFlowersOnHer =>
-        GameState.Get<int>("day") == 6 && GameState.Get<int>(FlowersKeptKey, 0) <= 0;
+    // FlowerMinigame.KeptKey on Day 6: how many flowers he kept for her that morning. The field has 10
+    // (7 healthy, 3 with bugs), and the treatment after has 10 spots to put them, one each.
+    public const string FlowersKeptKey = "flowers_day6_kept";
+    public static bool IsFlowerDay => GameState.Get<int>("day") == FlowerDay;
+    // Day 6: he kept none of the flowers, so nothing went on her
+    public static bool NoFlowersOnHer => IsFlowerDay && GameState.Get<int>(FlowersKeptKey, 0) <= 0;
     // Day 6: he gave her his breakfast (StoveScript), and the bowl sits by her bed
     public const string BreakfastForHerKey = "day6_breakfast_for_her";
     // How many times he's walked up to the lighthouse door today
