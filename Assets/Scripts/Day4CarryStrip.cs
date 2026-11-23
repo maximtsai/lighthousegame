@@ -8,13 +8,29 @@ using UnityEngine.UI;
 /// Day 4: what he's carrying (a body up to the grave, or her up to Camborne's bed), as a strip along
 /// the bottom of the screen like looking down at it. Unlike Day4Dock's own overlay it outlives the
 /// pier, since he carries them on through other scenes. It hides on the overhead outdoors view, and
-/// for good once he's put them down.
+/// for good once he's put them down. It rides up above the dialogue box while one is open, and keeps
+/// any scene arrow it covers drawn on top of it.
 /// </summary>
 public class Day4CarryStrip : MonoBehaviour
 {
     private static Day4CarryStrip instance;
     private Image image;
     private Image black;
+    private RectTransform arrowLayer;
+
+    // The dialogue box is an opaque panel over the bottom of the screen, about as tall as the strip,
+    // so while one is open the strip rides up to sit on top of it (box top, name tab included, as a
+    // fraction of screen height: 126/360 in UI_dialogue_box.png).
+    private const float DialogueLift = 0.35f;
+    private const float LiftSpeed = 6f;
+    private float lift;
+
+    // Scene arrows are world sprites, and an overlay canvas always draws over the world, so the strip
+    // would hide the way out (the pier's exit arrow sits right where the strip is). Arrows it covers
+    // are copied into a layer just above it; the real arrow underneath still takes the click and
+    // drives the hover sprite, which the copy follows.
+    private InteractableObject[] arrows = new InteractableObject[0];
+    private readonly System.Collections.Generic.List<Image> arrowCopies = new System.Collections.Generic.List<Image>();
 
     // Fades to black, does whileDark (picking something up or putting it down), holds, and fades back,
     // so the swap happens unseen. The black covers the scene, the strip and the hand but not the
@@ -51,11 +67,12 @@ public class Day4CarryStrip : MonoBehaviour
 
     // A fade runs on whatever started it, so a scene change partway through (back to the main menu
     // from the pause menu) would leave the black up for good. No fade is meant to last across scenes.
-    void OnEnable() => SceneManager.sceneLoaded += ClearBlack;
-    void OnDisable() => SceneManager.sceneLoaded -= ClearBlack;
+    void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
+    void OnDisable() => SceneManager.sceneLoaded -= OnSceneLoaded;
 
-    private void ClearBlack(Scene scene, LoadSceneMode mode)
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        FindArrows();
         if (black == null) return;
         black.enabled = false;
         black.color = new Color(0f, 0f, 0f, 0f);
@@ -68,7 +85,100 @@ public class Day4CarryStrip : MonoBehaviour
         bool visible = image.sprite != null && Day4Beach.ArmsFull
             && SceneManager.GetActiveScene().name != GameConsts.OUTDOORSSCENE;
         if (image.enabled != visible)
+        {
             image.enabled = visible;
+            // The strip is made on the first pickup, after the pier has loaded, so look then too
+            if (visible) FindArrows();
+        }
+
+        float target = visible && DialogueManager.DialogueIsOpen() ? DialogueLift : 0f;
+        lift = Mathf.MoveTowards(lift, target, LiftSpeed * DialogueLift * Time.unscaledDeltaTime);
+        RectTransform rect = image.rectTransform;
+        if (rect.anchorMin.y != lift)
+        {
+            rect.anchorMin = new Vector2(0f, lift);
+            rect.anchorMax = new Vector2(1f, lift);
+        }
+    }
+
+    // After every Update, so the copies sit where the arrows are this frame: the camera pans in
+    // MouseCameraPan.Update, and a copy a frame behind would show a doubled edge along the strip.
+    void LateUpdate()
+    {
+        int used = 0;
+        Camera cam = Camera.main;
+        if (image.enabled && cam != null)
+        {
+            Rect strip = ScreenRect(image.rectTransform);
+            foreach (InteractableObject arrow in arrows)
+            {
+                if (arrow == null || !arrow.isActiveAndEnabled) continue;
+                SpriteRenderer sr = arrow.GetComponent<SpriteRenderer>();
+                if (sr == null || !sr.enabled || sr.sprite == null) continue;
+
+                Bounds b = sr.bounds;
+                Vector3 min = cam.WorldToScreenPoint(b.min);
+                Vector3 max = cam.WorldToScreenPoint(b.max);
+                Rect onScreen = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+                if (!onScreen.Overlaps(strip)) continue;
+
+                // The sprite's own size and turn, not its world box, so a rotated arrow copies true
+                Transform t = arrow.transform;
+                Vector3 scale = t.lossyScale;
+                Vector2 worldSize = new Vector2(sr.sprite.bounds.size.x * Mathf.Abs(scale.x),
+                                                sr.sprite.bounds.size.y * Mathf.Abs(scale.y));
+                float pixelsPerUnit = cam.orthographic
+                    ? cam.pixelHeight / (2f * cam.orthographicSize)
+                    : onScreen.width / Mathf.Max(0.0001f, b.size.x);
+
+                Image copy = ArrowCopy(used++);
+                copy.sprite = sr.sprite;
+                copy.color = sr.color;
+                RectTransform r = copy.rectTransform;
+                r.anchoredPosition = cam.WorldToScreenPoint(b.center);
+                r.sizeDelta = worldSize * pixelsPerUnit;
+                r.localRotation = Quaternion.Euler(0f, 0f, t.eulerAngles.z);
+                r.localScale = new Vector3((sr.flipX ? -1f : 1f) * Mathf.Sign(scale.x),
+                                           (sr.flipY ? -1f : 1f) * Mathf.Sign(scale.y), 1f);
+                copy.enabled = true;
+            }
+        }
+        for (int i = used; i < arrowCopies.Count; i++)
+            arrowCopies[i].enabled = false;
+    }
+
+    private Image ArrowCopy(int index)
+    {
+        while (arrowCopies.Count <= index)
+        {
+            GameObject copyObject = new GameObject("arrow");
+            copyObject.transform.SetParent(arrowLayer, false);
+            RectTransform r = copyObject.AddComponent<RectTransform>();
+            r.anchorMin = r.anchorMax = Vector2.zero;
+            // Centred, so a flip mirrors it in place
+            r.pivot = new Vector2(0.5f, 0.5f);
+            Image copy = copyObject.AddComponent<Image>();
+            copy.raycastTarget = false;
+            // Draw the sprite's own mesh, as the SpriteRenderer does, so an arrow sprite that ever
+            // ends up tight-packed in an atlas doesn't drag its neighbours' pixels along
+            copy.useSpriteMesh = true;
+            arrowCopies.Add(copy);
+        }
+        return arrowCopies[index];
+    }
+
+    private void FindArrows()
+    {
+        arrows = FindObjectsByType<InteractableObject>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        arrows = Array.FindAll(arrows, a => a.IsSceneArrow);
+    }
+
+    // A rect on this overlay canvas (no scaler, so canvas units are screen pixels) in screen space
+    private static Rect ScreenRect(RectTransform rect)
+    {
+        Vector3[] corners = new Vector3[4];
+        rect.GetWorldCorners(corners);
+        return Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
     }
 
     private static void Ensure()
@@ -100,6 +210,18 @@ public class Day4CarryStrip : MonoBehaviour
         AspectRatioFitter fitter = imageObject.AddComponent<AspectRatioFitter>();
         fitter.aspectMode = AspectRatioFitter.AspectMode.WidthControlsHeight;
 
+        // Copies of the scene arrows the strip covers, just above it (and still under the blackout)
+        GameObject arrowObject = new GameObject("arrows");
+        arrowObject.transform.SetParent(root.transform, false);
+        Canvas arrowCanvas = arrowObject.AddComponent<Canvas>();
+        arrowCanvas.overrideSorting = true;
+        arrowCanvas.sortingOrder = 6;
+        RectTransform arrowRect = arrowObject.GetComponent<RectTransform>();
+        arrowRect.anchorMin = Vector2.zero;
+        arrowRect.anchorMax = Vector2.one;
+        arrowRect.offsetMin = Vector2.zero;
+        arrowRect.offsetMax = Vector2.zero;
+
         // Its own canvas so it can sit above the rest of the UI (still under the dialogue box at 100)
         GameObject blackObject = new GameObject("black");
         blackObject.transform.SetParent(root.transform, false);
@@ -119,6 +241,7 @@ public class Day4CarryStrip : MonoBehaviour
         instance = root.AddComponent<Day4CarryStrip>();
         instance.image = image;
         instance.black = black;
+        instance.arrowLayer = arrowRect;
     }
 
     private IEnumerator FadeIn(float duration)

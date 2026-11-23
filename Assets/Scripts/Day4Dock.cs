@@ -260,8 +260,7 @@ public class Day4Dock : MonoBehaviour
 
         Dialogue d = DialogueManager.ShowDialogueFromText(new string[]
         {
-            "This one isn't bloated.",
-            "Her chest.##.##.## it's moving.",
+            "This one isn't bloated.## Her chest.##.##.## it's moving.",
             "She's alive."
         });
         d.onDialogueEnd.AddListener(() => StartCoroutine(CarryInsideRoutine(body)));

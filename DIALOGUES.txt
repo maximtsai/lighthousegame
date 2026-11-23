@@ -319,8 +319,7 @@ FILE: Assets/Scripts/BurialScript.cs
   Giving me trouble even after death.
   That's all of them.
   Scratch?
-  One.## {CountWords} more in the water.
-  This is going to take all day.
+  One.## {CountWords} more in the water.## This is going to take all day.
   One more.
   {CountWords} left.
 
@@ -351,8 +350,7 @@ FILE: Assets/Scripts/Day4Dock.cs
   You pick through the scraps on the shore.
   A can of corn chowder.## A different brand.
   Be grateful.
-  This one isn't bloated.
-  Her chest.##.##.## it's moving.
+  This one isn't bloated.## Her chest.##.##.## it's moving.
   She's alive.
 
 [Code - Day5]
@@ -472,13 +470,13 @@ FILE: Assets/Scripts/WeatherUIController.cs
 [Code - BedroomMiscLogic]
 FILE: Assets/Scripts/sceneScripts/BedroomMiscLogic.cs
   I should bandage my hand.
-  Just a dream.
-  She's still there.## Still breathing.
+  A flash through the window.##.## ...No thunder.
+  Cumulonimbus.## Called it.## Just lightning.
+  Just lightning.
+  Just a dream.## She's still there.## Still breathing.
   She's not rotting.## She isn't.
-  I won't let her.
   Something is wriggling out of her legs.
-  The smell wakes you.
-  It's her.
+  The smell wakes you.## It's her.
   Flowers might cover it.
   You take a look at your hand.
   Feels like bugs are crawling underneath it.

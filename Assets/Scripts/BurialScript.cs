@@ -297,7 +297,7 @@ public class BurialScript : MonoBehaviour
             string[] lines;
             if (buried == 1)
             {
-                lines = new[] { "One.## " + CountWords[Mathf.Min(left, CountWords.Length - 1)] + " more in the water.", "This is going to take all day." };
+                lines = new[] { "One.## " + CountWords[Mathf.Min(left, CountWords.Length - 1)] + " more in the water.## This is going to take all day." };
             }
             else
             {

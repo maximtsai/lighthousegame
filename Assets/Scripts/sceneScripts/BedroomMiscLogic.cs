@@ -108,12 +108,12 @@ public class BedroomMiscLogic : MonoBehaviour
         GameState.Set("navigationBlocked", false);
 
         // Storm clouds is what he wrote down this morning, if he got it right, so it must be lightning
-        List<string> lines = new List<string> { "A flash through the window." };
-        if (GameState.Get<bool>("recorded_weather") && GameState.Get<bool>("weather_correct"))
-            lines.Add("Cumulonimbus.## Called it.");
-        lines.Add("...No thunder.");
-        lines.Add("Just lightning.");
-        DialogueManager.ShowDialogueFromText(lines.ToArray());
+        bool calledIt = GameState.Get<bool>("recorded_weather") && GameState.Get<bool>("weather_correct");
+        DialogueManager.ShowDialogueFromText(new string[]
+        {
+            "A flash through the window.##.## ...No thunder.",
+            calledIt ? "Cumulonimbus.## Called it.## Just lightning." : "Just lightning."
+        });
     }
 
     private static IEnumerator FadeFlash(Image image, float from, float to, float duration)
@@ -198,10 +198,8 @@ public class BedroomMiscLogic : MonoBehaviour
                     PlayWakeupSound();
                     DialogueManager.ShowDialogueFromText(new string[]
                     {
-                        "Just a dream.",
-                        "She's still there.## Still breathing.",
+                        "Just a dream.## She's still there.## Still breathing.",
                         "She's not rotting.## She isn't.",
-                        "I won't let her.",
                         "Something is wriggling out of her legs."
                     });
                 };
@@ -223,8 +221,7 @@ public class BedroomMiscLogic : MonoBehaviour
                 MessageBus.Instance.Publish("AddTaskString", "generic/go_to_sleep");
                 DialogueManager.ShowDialogueFromText(new string[]
                 {
-                    "The smell wakes you.",
-                    "It's her.",
+                    "The smell wakes you.## It's her.",
                     "Flowers might cover it."
                 });
                 break;

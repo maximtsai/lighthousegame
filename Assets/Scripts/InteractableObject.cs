@@ -111,4 +111,23 @@ public class InteractableObject : MonoBehaviour
     {
         return this.object_id;
     }
+
+    // An arrow that walks to another scene: its click goes to Navigation (GoTo..., Leave..., Enter...),
+    // not the journal or the main menu.
+    public bool IsSceneArrow
+    {
+        get
+        {
+            if (on_click == null) return false;
+            for (int i = 0; i < on_click.GetPersistentEventCount(); i++)
+            {
+                if (!(on_click.GetPersistentTarget(i) is Navigation)) continue;
+                string method = on_click.GetPersistentMethodName(i);
+                if (method == nameof(Navigation.GoToJournal) || method == nameof(Navigation.GoToMainMenu)) continue;
+                if (method.StartsWith("Go") || method.StartsWith("Leave") || method.StartsWith("Enter"))
+                    return true;
+            }
+            return false;
+        }
+    }
 }

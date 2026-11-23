@@ -116,10 +116,10 @@ TextureImporter:
       name: corpse 4_0
       rect:
         serializedVersion: 2
-        x: 73
+        x: 0
         y: 0
-        width: 537
-        height: 126
+        width: 640
+        height: 147
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
