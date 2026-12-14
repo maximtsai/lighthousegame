@@ -21,8 +21,6 @@ public static class Day8
     // After her treatment he remembers the light and postpones checking the traps.
     public const string LighthouseRecalledKey = "day8_lighthouse_recalled";
     public const string LighthouseFirstLine = "The lighthouse first.";
-    // First time in on the ground floor today
-    public const string FloorSeenKey = "day8_lh_floor_seen";
 
     // Past the loose brick the stairs keep going: two more flights (floors 2 and 3's art again)
     // before the light room. LighthouseClimb keeps which one he's on, 0 when on the real stairs.

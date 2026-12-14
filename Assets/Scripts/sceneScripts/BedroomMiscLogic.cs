@@ -270,8 +270,7 @@ public class BedroomMiscLogic : MonoBehaviour
                     PlayWakeupSound();
                     DialogueManager.ShowDialogueFromText(new string[]
                     {
-                        "Cold sweat.## The sheets are soaked through.",
-                        "She's in her bed.## Where else would she be."
+                        "Cold sweat.## The sheets are soaked through."
                     });
                 };
                 if (GameState.Get<bool>(Day8.DreamSeenKey, false))
@@ -288,7 +287,6 @@ public class BedroomMiscLogic : MonoBehaviour
         GameState.Set(Day8.LighthouseRecalledKey, true);
         Dialogue recall = DialogueManager.ShowDialogueFromText(new string[]
         {
-            "That groaning this morning.",
             "When did I last check the light?##.##.## Oh."
         });
         recall.onDialogueEnd.AddListener(() =>

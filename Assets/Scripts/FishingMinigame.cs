@@ -844,11 +844,15 @@ public class FishingMinigame : MonoBehaviour
         else if (GameState.FishIsForTreatment(GetCurrentDay()))
         {
             GameState.Set(Day5.FishSetAsideKey, GetCurrentDay());
-            DialogueManager.ShowDialogueFromText(new string[]
-            {
-                "One to eat.## One to skin.",
-                "Tomorrow's problem."
-            });
+            // Said the first time (Day 5); after that it's the usual line
+            if (GetCurrentDay() == Day5.Day)
+                DialogueManager.ShowDialogueFromText(new string[]
+                {
+                    "One to eat.## One to skin.",
+                    "Tomorrow's problem."
+                });
+            else
+                DialogueManager.ShowDialogue(miscObjectClick.getDialogue("dock/gather_fish"));
         }
         else
             DialogueManager.ShowDialogue(miscObjectClick.getDialogue("dock/gather_fish"));

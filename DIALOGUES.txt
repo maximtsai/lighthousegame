@@ -379,11 +379,9 @@ FILE: Assets/Scripts/Day8.cs
 
 [Code - Day8Descent]
 FILE: Assets/Scripts/Day8Descent.cs
-  Back down, then.
   How many flights was that?
   The brick.## I already passed it.
   That's the other one.
-  Camborne.
 
 [Code - FishingMinigame]
 FILE: Assets/Scripts/FishingMinigame.cs
@@ -409,16 +407,14 @@ FILE: Assets/Scripts/LighthouseScissors.cs
 
 [Code - MermaidMinigame]
 FILE: Assets/Scripts/MermaidMinigame.cs
-  That's all I can do for her.
   No flowers.## Nice going.
   Not enough flowers.## Still stinks.
+  That's all I can do for her.
 
 [Code - MiscObjectClick]
 FILE: Assets/Scripts/MiscObjectClick.cs
   She's resting.
   Her legs.## They've burst.
-  They're coming out of both legs now.
-  You can taste it.
   Yesterday's fish.
   Smells fine.## Mostly.
   You hold the spoon to her lips.## Nothing.
@@ -485,11 +481,9 @@ FILE: Assets/Scripts/OutdoorsMiscLogic.cs
   No lighthouse today.
   Fish for her instead.
   That came from the lighthouse.
-  It's never made that sound before.
   I just need to take care of her.
   That's enough flowers for today.
-  Flashes over the water.
-  Lightning, probably.
+  Flashes over the water.## Lightning, probably.
   The lighthouse is flickering.
   Eh.## Good enough.
 
@@ -520,8 +514,6 @@ FILE: Assets/Scripts/sceneScripts/BedroomMiscLogic.cs
   Already wilted.## I'll get more.
   Should've brought her flowers.## Today, then.
   Cold sweat.## The sheets are soaked through.
-  She's in her bed.## Where else would she be.
-  That groaning this morning.
   When did I last check the light?##.##.## Oh.
   You take a look at your hand.
   Feels like bugs are crawling underneath it.
@@ -530,7 +522,6 @@ FILE: Assets/Scripts/sceneScripts/BedroomMiscLogic.cs
 
 [Code - LHFloorScript]
 FILE: Assets/Scripts/sceneScripts/LHFloorScript.cs
-  Colder in here than outside.
   You look around the bottom of the stairs for the scissors.
   It's dim and you grope around in the dark.
   Nothing.## But you heard them fall...

@@ -131,6 +131,7 @@ public class OutdoorsMiscLogic : MonoBehaviour
 
 
     // On Day 8 the traps are just for dinner. There's no skin fish to set aside.
+    // Day 5 says why; Days 6 and 7 swap the task quietly, and Day 8 sets up the creak.
     private void ReplaceWorkWithFish(Dialogue showAfter)
     {
         GameState.Set(Day5.WorkReplacedKey, true);
@@ -138,9 +139,10 @@ public class OutdoorsMiscLogic : MonoBehaviour
         string task = Day8.IsToday ? "generic/task_fish" : "generic/task_fish_her";
         MessageBus.Instance.Publish("AddTaskBefore", task, "task_dinner");
 
-        string[] lines = Day8.IsToday
-            ? new string[] { "The lighthouse can wait.## Again." }
-            : new string[] { "No lighthouse today.", "Fish for her instead." };
+        string[] lines = Day8.IsToday ? new string[] { "The lighthouse can wait.## Again." }
+            : Day5.IsToday ? new string[] { "No lighthouse today.", "Fish for her instead." }
+            : null;
+        if (lines == null) return;
         System.Action line = () => DialogueManager.ShowDialogueFromText(lines);
         if (showAfter != null)
             showAfter.onDialogueEnd.AddListener(() => line());
@@ -199,11 +201,7 @@ public class OutdoorsMiscLogic : MonoBehaviour
         MessageBus.Instance.Publish("PlaySound", "wood_creak");
         yield return new WaitForSeconds(1.2f);
         GameState.Set(Day8.CreakHeardKey, true);
-        DialogueManager.ShowDialogueFromText(new string[]
-        {
-            "That came from the lighthouse.",
-            "It's never made that sound before."
-        });
+        DialogueManager.ShowDialogueFromText(new string[] { "That came from the lighthouse." });
         GameState.Set("minigame_open", false);
     }
 
@@ -240,11 +238,7 @@ public class OutdoorsMiscLogic : MonoBehaviour
     private void ShowDay6LitDialogue()
     {
         GameState.Set(Day6LitSeenKey, true);
-        DialogueManager.ShowDialogueFromText(new string[]
-        {
-            "Flashes over the water.",
-            "Lightning, probably."
-        });
+        DialogueManager.ShowDialogueFromText(new string[] { "Flashes over the water.## Lightning, probably." });
     }
 
     private void ShowFlickerDialogue()

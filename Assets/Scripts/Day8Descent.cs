@@ -68,7 +68,6 @@ public class Day8Descent : MonoBehaviour
         {
             // No frames to show: straight out, so the day can still go on
             Debug.LogWarning($"Day8Descent: expected 37 frames in Resources/{FramesPath}, found {frames.Length}");
-            yield return Say("Back down, then.");
             yield return RunOut();
             yield break;
         }
@@ -78,7 +77,6 @@ public class Day8Descent : MonoBehaviour
         if (downArrow != null) downArrow.SetActive(true);
         Show(1);
         yield return new WaitForSeconds(1f);
-        yield return Say("Back down, then.");
 
         for (int f = 2; f < LoopBrickFrame; f++)
             yield return Step(f);
@@ -126,7 +124,7 @@ public class Day8Descent : MonoBehaviour
         Show(frames.Length);
         MessageBus.Instance.Publish("PlaySound", "camborne_jumpscare");
         yield return Shake(climb.Background != null ? climb.Background.transform : null, 0.7f, 0.12f);
-        yield return Say("Camborne.");
+        yield return new WaitForSeconds(0.8f);
 
         yield return RunOut();
     }

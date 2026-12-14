@@ -371,27 +371,30 @@ public class MermaidMinigame : MonoBehaviour
             Dialogue asset = miscObjectClick.getDialogue(finishDialogue);
             if (asset != null) dialogue = DialogueManager.ShowDialogue(Instantiate(asset));
         }
+        // Days 6 to 8 only say something when her flowers fell short; otherwise straight back
+        int day = GameState.Get<int>("day", 1);
         if (dialogue == null)
         {
-            if (flowersShort < 0)
-                dialogue = DialogueManager.ShowDialogueFromText(new string[] { "That's all I can do for her." });
-            else
+            if (flowersShort >= 0)
                 dialogue = DialogueManager.ShowDialogueFromText(new string[]
                 {
-                    "That's all I can do for her.",
                     flowersShort == 0
                         ? "No flowers.## Nice going."
                         : "Not enough flowers.## Still stinks."
                 });
+            else if (day < 6)
+                dialogue = DialogueManager.ShowDialogueFromText(new string[] { "That's all I can do for her." });
         }
 
         // Days 4 to 8: she's been tended to for the day
-        int day = GameState.Get<int>("day", 1);
         if (day == 4 || Day5.IsCareDay)
             MessageBus.Instance.Publish("CompleteTask", "task_tend_her");
 
         // The scene has no way out of its own, so head back to the bedroom once she's patched up
-        dialogue.onDialogueEnd.AddListener(() => Navigation.GoToScene(GameConsts.BEDROOMSCENE));
+        if (dialogue != null)
+            dialogue.onDialogueEnd.AddListener(() => Navigation.GoToScene(GameConsts.BEDROOMSCENE));
+        else
+            Navigation.GoToScene(GameConsts.BEDROOMSCENE);
     }
 
     private static IEnumerator FadeOut(AudioSource source, float duration)

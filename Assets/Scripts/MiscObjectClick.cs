@@ -62,24 +62,25 @@ public class MiscObjectClick : MonoBehaviour
             {
                 // Day 8: a proper look at her after the field. Her legs have burst.
                 GameState.Set(Day8.LegsSeenKey, true);
-                Dialogue d = DialogueManager.ShowDialogueFromText(new string[]
-                {
-                    "Her legs.## They've burst.",
-                    "They're coming out of both legs now.",
-                    "You can taste it."
-                });
+                Dialogue d = DialogueManager.ShowDialogueFromText(new string[] { "Her legs.## They've burst." });
                 d.onDialogueEnd.AddListener(() => ClickPartnerBed());
             }
             else if (GameState.Get<int>(Day5.FishSetAsideKey, 0) == GameState.Get<int>("day") - 1)
             {
-                // The skin fish he set aside at the net yesterday goes into this morning's graft
+                // The skin fish he set aside at the net yesterday goes into this morning's graft.
+                // Said the first time (Day 6); after that it's routine.
                 GameState.Set(Day5.FishSetAsideKey, 0);
-                Dialogue d = DialogueManager.ShowDialogueFromText(new string[]
+                if (GameState.Get<int>("day") == 6)
                 {
-                    "Yesterday's fish.",
-                    "Smells fine.## Mostly."
-                });
-                d.onDialogueEnd.AddListener(() => Navigation.GoToScene(GameConsts.MERMAIDSCENE));
+                    Dialogue d = DialogueManager.ShowDialogueFromText(new string[]
+                    {
+                        "Yesterday's fish.",
+                        "Smells fine.## Mostly."
+                    });
+                    d.onDialogueEnd.AddListener(() => Navigation.GoToScene(GameConsts.MERMAIDSCENE));
+                }
+                else
+                    Navigation.GoToScene(GameConsts.MERMAIDSCENE);
             }
             else
                 Navigation.GoToScene(GameConsts.MERMAIDSCENE);
