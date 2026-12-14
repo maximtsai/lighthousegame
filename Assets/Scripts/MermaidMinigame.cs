@@ -86,7 +86,7 @@ public class MermaidMinigame : MonoBehaviour
     private int stepsDone;
     private int stepsTotal;
     private int soundRotate;
-    // Days 6 and 7: how many spots the flowers covered when it was fewer than all of them, otherwise -1
+    // Days 6 to 8: how many spots the flowers covered when it was fewer than all of them, otherwise -1
     private int flowersShort = -1;
     private AudioClip[] shuffledSounds;
 
@@ -117,6 +117,7 @@ public class MermaidMinigame : MonoBehaviour
     void Start()
     {
         GameState.Set("minigame_open", false);
+        PrepareWiltedFlowers();
 
         // Queue every task up front, ahead of the rest of the day's list. Only the top one shows,
         // and completing it reveals the next. Added to the front in reverse so they keep their order.
@@ -137,6 +138,20 @@ public class MermaidMinigame : MonoBehaviour
         }
 
         StartCoroutine(BeginAfterDelay(0, startDelay));
+    }
+
+    // Days 7 and 8 share ten wilted flowers. Hide the missing ones before the first frame,
+    // and don't queue a plucking task at all if he brought her none yesterday.
+    private void PrepareWiltedFlowers()
+    {
+        Phase pluck = phases.Find(phase => phase.taskId == "task_day7_pluck_flowers");
+        if (pluck == null) return;
+
+        int count = Mathf.Clamp(Day5.FlowersKeptYesterday, 0, pluck.targets.Count);
+        for (int i = count; i < pluck.targets.Count; i++)
+            pluck.targets[i].gameObject.SetActive(false);
+        pluck.targets.RemoveRange(count, pluck.targets.Count - count);
+        if (count == 0) phases.Remove(pluck);
     }
 
     // Hooked up to the tool buttons on the tray.
@@ -241,7 +256,7 @@ public class MermaidMinigame : MonoBehaviour
             return;
         }
 
-        // Days 6 and 7: no flowers kept for her that morning means nothing to place, so the step is skipped
+        // Days 6 to 8: no flowers kept for her that morning means nothing to place, so the step is skipped
         if (LimitFlowersToSupply(phase) == 0)
         {
             if (!string.IsNullOrEmpty(phase.taskId))
@@ -306,8 +321,8 @@ public class MermaidMinigame : MonoBehaviour
         else Finish();
     }
 
-    // Days 6 and 7: she gets her spots covered in proportion to the flowers he kept for her in the
-    // field that morning: one spot a flower on Day 6 (10 spots), a little more on Day 7 (14), so the
+    // Days 6 to 8: she gets her spots covered in proportion to the flowers he kept for her in the
+    // field that morning: one spot a flower on Day 6 (10 spots), a little more on Days 7 and 8 (14), so the
     // whole field covers her either way. The rest stay bare. Returns how many targets the phase is
     // left with.
     private int LimitFlowersToSupply(Phase phase)

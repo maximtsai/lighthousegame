@@ -34,8 +34,7 @@ public class LHFloorScript : MonoBehaviour
             GameState.Set(Day8.FloorSeenKey, true);
             DialogueManager.ShowDialogueFromText(new string[]
             {
-                "Colder in here than outside.",
-                "The stairs go up further than they used to."
+                "Colder in here than outside."
             });
         }
 

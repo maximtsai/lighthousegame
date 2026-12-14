@@ -37,7 +37,8 @@ public class TreasureSpot : MonoBehaviour
     private bool inspecting;
     private MessageBus.SubscriptionHandle burialHandle;
 
-    private string FoundKey => $"treasure_{treasureId}_found";
+    private static string FoundKey(string id) => $"treasure_{id}_found";
+    public static bool WasFound(string id) => GameState.Get<bool>(FoundKey(id), false);
 
     void Awake()
     {
@@ -112,7 +113,7 @@ public class TreasureSpot : MonoBehaviour
 
     private bool IsFound()
     {
-        return GameState.Get<bool>(FoundKey, false);
+        return WasFound(treasureId);
     }
 
     public void Inspect()
@@ -220,7 +221,7 @@ public class TreasureSpot : MonoBehaviour
         TreasureInspectUI.Hide();
 
         if (markFoundOnInspect)
-            GameState.Set(FoundKey, true);
+            GameState.Set(FoundKey(treasureId), true);
 
         inspecting = false;
 

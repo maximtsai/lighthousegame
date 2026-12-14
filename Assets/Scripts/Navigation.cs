@@ -94,9 +94,7 @@ public class Navigation : MonoBehaviour
             return;
         }
 
-        // Days 5 to 8: once she's tended, the outdoor chores for her come before heading back in
-        // (weather, her fish, in task-list order; Days 6 to 8's flowers are already picked by then,
-        // and on Day 8 the lighthouse comes before her fish). Before she's tended he can go in to her.
+        // Once she's tended, finish the outdoor chores in task order before heading back in.
         if (Day5.CareTreated)
         {
             string unfinished = null;
@@ -105,8 +103,9 @@ public class Navigation : MonoBehaviour
             else if (Day5.IsFlowerDay && !Day5.FlowersPicked)
                 unfinished = Day5.FlowersFirstLine;
             else if (Day8.LighthouseOwed)
-                unfinished = "The lighthouse first.";
-            else if (!GameState.Get<bool>("gathered_fish"))
+                unfinished = Day8.LighthouseFirstLine;
+            // Day 8 uses the regular dinner reminder below once the light is fixed.
+            else if (!Day8.IsToday && !GameState.Get<bool>("gathered_fish"))
                 unfinished = "Her fish first.";
             if (unfinished != null)
             {

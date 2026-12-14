@@ -11,7 +11,8 @@ public class FlowerMinigame : MonoBehaviour
 {
     private static string DayKey => $"flowers_day{GameState.Get<int>("day", 1)}";
     public static string ResolvedKey => DayKey + "_resolved";
-    public static string KeptKey => DayKey + "_kept";
+    public static string KeptKeyFor(int day) => $"flowers_day{day}_kept";
+    public static string KeptKey => KeptKeyFor(GameState.Get<int>("day", 1));
     public const string CompleteKey = "gathered_flowers";
 
     [Header("Saved scene objects")]
@@ -228,7 +229,10 @@ public class FlowerMinigame : MonoBehaviour
     private void FinishField()
     {
         MessageBus.Instance.Publish("CompleteTask", "task_flowers");
-        Dialogue d = DialogueManager.ShowDialogueFromText(new string[] { "That's enough for her." });
+        Dialogue d = DialogueManager.ShowDialogueFromText(new string[]
+        {
+            Day5.NoFlowersOnHer ? "Nothing to bring her." : "That's enough for her."
+        });
         d.onDialogueEnd.AddListener(() => Navigation.GoToScene(GameConsts.OUTDOORSSCENE));
     }
 

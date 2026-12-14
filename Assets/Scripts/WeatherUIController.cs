@@ -72,6 +72,9 @@ public class WeatherUIController : MonoBehaviour
 
     private void OnActionButtonClicked()
     {
+        // The weather button is UI, so it doesn't inherit the outdoor click guards.
+        if (InputGate.WorldBlocked) return;
+
         // 1. Play the animation
         if (weatherAnimator != null)
         {

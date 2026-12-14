@@ -358,6 +358,10 @@ FILE: Assets/Scripts/Day5.cs
   She needs tending first.
   Her first.
   Her flowers first.
+  She's waiting for me.
+  It'll be fine for one night.
+  It was fine last night.
+  Nobody's out there anyway.
   Two nights.## Nothing happened.
   It doesn't need me.
   It's held up this long.
@@ -370,17 +374,15 @@ FILE: Assets/Scripts/Day5Dream.cs
 
 [Code - Day8]
 FILE: Assets/Scripts/Day8.cs
+  The lighthouse first.
   I'm not going back in there.
 
 [Code - Day8Descent]
 FILE: Assets/Scripts/Day8Descent.cs
   Back down, then.
-  Darker than it should be.
   How many flights was that?
-  The loose brick.## I already passed it.
-  They're all coming loose.
-  A boot.## Just the one.
-  And the bare foot to go with it.
+  The brick.## I already passed it.
+  That's the other one.
   Camborne.
 
 [Code - FishingMinigame]
@@ -389,10 +391,10 @@ FILE: Assets/Scripts/FishingMinigame.cs
   You let the caught fishes go.
   One to eat.## One to skin.
   Tomorrow's problem.
-  The lighthouse first.
 
 [Code - FlowerMinigame]
 FILE: Assets/Scripts/FlowerMinigame.cs
+  Nothing to bring her.
   That's enough for her.
 
 [Code - LHMinigame]
@@ -414,6 +416,9 @@ FILE: Assets/Scripts/MermaidMinigame.cs
 [Code - MiscObjectClick]
 FILE: Assets/Scripts/MiscObjectClick.cs
   She's resting.
+  Her legs.## They've burst.
+  They're coming out of both legs now.
+  You can taste it.
   Yesterday's fish.
   Smells fine.## Mostly.
   You hold the spoon to her lips.## Nothing.
@@ -424,13 +429,9 @@ FILE: Assets/Scripts/MiscObjectClick.cs
   Smells sweet.## Like old fruit.
   Nothing covers the smell.
   The flowers aren't helping.
-  Could be worse.
-  It's getting worse.
   At least she's in her own bed.
-  Her legs.## They've burst.
-  It's all worms down there.
-  The smell sticks in your throat.## Flowers won't cover this.
-  The lighthouse first.
+  It's getting worse.
+  Could be worse.
   You lay her down in Camborne's bed.
   She's covered in barnacles.## I have to clean her up.
   Not my bed.## Camborne's.
@@ -477,20 +478,20 @@ FILE: Assets/Scripts/Navigation.cs
   The weather has undone your shoddy grave.## Go fix your mistake.
   Wait.
   Has that crack above the door always been there?
-  The lighthouse first.
 
 [Code - OutdoorsMiscLogic]
 FILE: Assets/Scripts/OutdoorsMiscLogic.cs
+  The lighthouse can wait.## Again.
+  No lighthouse today.
+  Fish for her instead.
+  That came from the lighthouse.
+  It's never made that sound before.
+  I just need to take care of her.
   That's enough flowers for today.
   Flashes over the water.
   Lightning, probably.
   The lighthouse is flickering.
   Eh.## Good enough.
-  The lighthouse can wait.## Again.
-  Fish for her.
-  That came from the lighthouse.
-  It's never made that sound before.
-  I just need to take care of her.
 
 [Code - ScissorsCloseUp]
 FILE: Assets/Scripts/ScissorsCloseUp.cs
@@ -516,12 +517,12 @@ FILE: Assets/Scripts/sceneScripts/BedroomMiscLogic.cs
   The smell wakes you.## It's her.
   Flowers might cover it.
   Worse than yesterday.
-  The flowers have gone brown on her.## Fresh ones, then.
+  Already wilted.## I'll get more.
   Should've brought her flowers.## Today, then.
   Cold sweat.## The sheets are soaked through.
   She's in her bed.## Where else would she be.
   That groaning this morning.
-  I haven't checked the lighthouse in days.## I'm in big trouble.
+  When did I last check the light?##.##.## Oh.
   You take a look at your hand.
   Feels like bugs are crawling underneath it.
   Scratch your hand?
@@ -529,16 +530,15 @@ FILE: Assets/Scripts/sceneScripts/BedroomMiscLogic.cs
 
 [Code - LHFloorScript]
 FILE: Assets/Scripts/sceneScripts/LHFloorScript.cs
+  Colder in here than outside.
   You look around the bottom of the stairs for the scissors.
   It's dim and you grope around in the dark.
   Nothing.## But you heard them fall...
   Nope, the scissors definitely aren't down here.
-  Colder in here than outside.
-  The stairs go up further than they used to.
 
 [Code - LighthouseMiscLogic]
 FILE: Assets/Scripts/sceneScripts/LighthouseMiscLogic.cs
-  That was two flights more than there are.
+  Six flights?## There's only four.
   I need to catch my breath.
 
 [Code - SinkScript]

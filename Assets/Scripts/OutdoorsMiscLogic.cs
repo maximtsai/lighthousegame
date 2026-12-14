@@ -102,7 +102,7 @@ public class OutdoorsMiscLogic : MonoBehaviour
             }
         }
 
-        // Days 5 to 8: fish for her instead of the lighthouse. Days 6 to 8 also have her flowers to pick.
+        // Days 5 to 8: put off the lighthouse. Days 6 to 8 also have her flowers to pick.
         if (Day5.IsCareDay)
         {
             if (Day5.IsFlowerDay)
@@ -114,7 +114,7 @@ public class OutdoorsMiscLogic : MonoBehaviour
         if (Day8.IsToday)
         {
             // Back from the field with her flowers: the lighthouse groans, the way it never has
-            if (Day5.FlowersPicked && !GameState.Get<bool>(Day8.CreakHeardKey, false))
+            if (!Day8.Fled && Day5.FlowersPicked && !GameState.Get<bool>(Day8.CreakHeardKey, false))
                 StartCoroutine(Day8CreakRoutine());
             // Out of the lighthouse at a run
             if (Day8.Fled && !GameState.Get<bool>(Day8.FledLineShownKey, false))
@@ -130,15 +130,16 @@ public class OutdoorsMiscLogic : MonoBehaviour
 
 
 
-    // Days 5 to 8: the first time he steps out, the day's work is crossed off for her fish
+    // On Day 8 the traps are just for dinner. There's no skin fish to set aside.
     private void ReplaceWorkWithFish(Dialogue showAfter)
     {
         GameState.Set(Day5.WorkReplacedKey, true);
         MessageBus.Instance.Publish("CompleteTask", "task_work");
-        MessageBus.Instance.Publish("AddTaskBefore", "generic/task_fish_her", "task_dinner");
+        string task = Day8.IsToday ? "generic/task_fish" : "generic/task_fish_her";
+        MessageBus.Instance.Publish("AddTaskBefore", task, "task_dinner");
 
         string[] lines = Day8.IsToday
-            ? new string[] { "The lighthouse can wait.## Again.", "Fish for her." }
+            ? new string[] { "The lighthouse can wait.## Again." }
             : new string[] { "No lighthouse today.", "Fish for her instead." };
         System.Action line = () => DialogueManager.ShowDialogueFromText(lines);
         if (showAfter != null)
@@ -185,7 +186,9 @@ public class OutdoorsMiscLogic : MonoBehaviour
     // Day 8: once whatever's on screen has been said, a long creak and break from the lighthouse
     private IEnumerator Day8CreakRoutine()
     {
-        GameState.Set(Day8.CreakHeardKey, true);
+        // The incoming fade clears navigationBlocked. Hold world input independently until
+        // the dialogue takes over, so the player can't walk away before the sound plays.
+        GameState.Set("minigame_open", true);
         yield return new WaitForSeconds(0.6f);
         while (DialogueManager.DialogueIsOpen())
             yield return null;
@@ -195,17 +198,19 @@ public class OutdoorsMiscLogic : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         MessageBus.Instance.Publish("PlaySound", "wood_creak");
         yield return new WaitForSeconds(1.2f);
+        GameState.Set(Day8.CreakHeardKey, true);
         DialogueManager.ShowDialogueFromText(new string[]
         {
             "That came from the lighthouse.",
             "It's never made that sound before."
         });
+        GameState.Set("minigame_open", false);
     }
 
-    // Day 8: he's run out of the lighthouse. Her fish, crossed out for it, is back on the list.
+    // Day 8: he's run out of the lighthouse. Put the dinner fish back on the list.
     private IEnumerator Day8FledRoutine()
     {
-        GameState.Set(Day8.FledLineShownKey, true);
+        GameState.Set("minigame_open", true);
         yield return new WaitForSeconds(0.5f);
         while (DialogueManager.DialogueIsOpen())
             yield return null;
@@ -215,8 +220,12 @@ public class OutdoorsMiscLogic : MonoBehaviour
             Day8.NotGoingBackLine,
             "I just need to take care of her."
         });
+        GameState.Set("minigame_open", false);
         fled.onDialogueEnd.AddListener(() =>
-            MessageBus.Instance.Publish("AddTaskBefore", "generic/task_fish_her", "task_dinner"));
+        {
+            GameState.Set(Day8.FledLineShownKey, true);
+            MessageBus.Instance.Publish("AddTaskBefore", "generic/task_fish", "task_dinner");
+        });
     }
 
     private void ClickFlowerField()

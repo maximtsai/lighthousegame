@@ -82,8 +82,8 @@ public class BedroomMiscLogic : MonoBehaviour
     {
         // Hold the room still from the moment he walks in, so he can't get into bed (and into the
         // next day's cutscene) before the flash has played
-        GameState.Set(Day6FlashSeenKey, true);
-        GameState.Set("navigationBlocked", true);
+        // The scene fade clears navigationBlocked before the first flash.
+        GameState.Set("minigame_open", true);
         yield return new WaitForSeconds(1.2f);
         while (DialogueManager.DialogueIsOpen())
             yield return null;
@@ -116,7 +116,8 @@ public class BedroomMiscLogic : MonoBehaviour
         }
 
         Destroy(root);
-        GameState.Set("navigationBlocked", false);
+        GameState.Set(Day6FlashSeenKey, true);
+        GameState.Set("minigame_open", false);
 
         // Storm clouds is what he wrote down this morning, if he got it right, so it must be lightning
         bool calledIt = GameState.Get<bool>("recorded_weather") && GameState.Get<bool>("weather_correct");
@@ -246,19 +247,16 @@ public class BedroomMiscLogic : MonoBehaviour
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_tend_her");
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_dinner");
                 MessageBus.Instance.Publish("AddTaskString", "generic/go_to_sleep");
-                // Yesterday's flowers, if he put any on her (FlowerMinigame.KeptKey on Day 6)
-                bool flowersYesterday = GameState.Get<int>("flowers_day6_kept", 0) > 0;
                 DialogueManager.ShowDialogueFromText(new string[]
                 {
                     "Worse than yesterday.",
-                    flowersYesterday
-                        ? "The flowers have gone brown on her.## Fresh ones, then."
+                    Day5.FlowersKeptYesterday > 0
+                        ? "Already wilted.## I'll get more."
                         : "Should've brought her flowers.## Today, then."
                 });
                 break;
             case 8:
-                // Day 7's list. Once she's tended he remembers the lighthouse, and her fish is crossed
-                // out for it (RecallLighthouse).
+                // Once she's tended he remembers the lighthouse and puts off checking the traps.
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_breakfast");
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_weather");
                 MessageBus.Instance.Publish("AddTaskString", "generic/task_work");
@@ -284,19 +282,20 @@ public class BedroomMiscLogic : MonoBehaviour
         }
     }
 
-    // Day 8: "Tend To Her" is done, so the rest of the day would be her fish. Not today.
+    // Day 8: the lighthouse comes before checking the traps.
     private void RecallLighthouse()
     {
         GameState.Set(Day8.LighthouseRecalledKey, true);
         Dialogue recall = DialogueManager.ShowDialogueFromText(new string[]
         {
             "That groaning this morning.",
-            "I haven't checked the lighthouse in days.## I'm in big trouble."
+            "When did I last check the light?##.##.## Oh."
         });
         recall.onDialogueEnd.AddListener(() =>
         {
             MessageBus.Instance.Publish("CompleteTask", "task_fish");
-            MessageBus.Instance.Publish("AddTaskStringImportant", "generic/task_lighthouse");
+            // If he picked flowers before recording the weather, the door still requires it.
+            MessageBus.Instance.Publish("AddTaskBefore", "generic/task_lighthouse", "task_dinner");
         });
     }
 

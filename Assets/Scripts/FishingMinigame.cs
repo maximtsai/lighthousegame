@@ -225,22 +225,9 @@ public class FishingMinigame : MonoBehaviour
                 return;
             }
 
-            // Days 5 to 8: the net waits on her, not on the lighthouse
-            if (Day5.IsCareDay && !Day5.CareTreated)
+            if (Day5.FishingBlockedLine is string hint)
             {
-                DialogueManager.ShowDialogueFromText(new string[] { Day5.HerFirstLine });
-                return;
-            }
-            // ...and on Days 6 to 8 her flowers come before that
-            if (Day5.IsFlowerDay && !Day5.FlowersPicked)
-            {
-                DialogueManager.ShowDialogueFromText(new string[] { Day5.FlowersFirstLine });
-                return;
-            }
-            // Day 8: once he's remembered the lighthouse, it comes first after all
-            if (Day8.LighthouseOwed)
-            {
-                DialogueManager.ShowDialogueFromText(new string[] { "The lighthouse first." });
+                DialogueManager.ShowDialogueFromText(new string[] { hint });
                 return;
             }
 

@@ -15,7 +15,7 @@ public static class Day5
     // day" members below cover Days 5 to 8, the "flower day" ones Days 6 to 8.
     public const int LastCareDay = Day8.Day;
     public const int FirstFlowerDay = 6;
-    // Set once "Do Your Job" has been crossed off for "Collect Fish For Her" (one key per day)
+    // Set once "Do Your Job" has been crossed off for the fish traps (one key per day)
     public static string WorkReplacedKey => $"day{GameState.Get<int>("day")}_work_replaced";
     // Set (and written into the save) once the dream's scare has played, so Continue doesn't replay it
     public const string DreamSeenKey = "day5_dream_seen";
@@ -37,6 +37,8 @@ public static class Day5
     // How many flowers he kept for her in the field this morning (FlowerMinigame.KeptKey, which is
     // "flowers_day6_kept" on Day 6)
     public static int FlowersKeptToday => GameState.Get<int>(FlowerMinigame.KeptKey, 0);
+    public static int FlowersKeptYesterday =>
+        GameState.Get<int>(FlowerMinigame.KeptKeyFor(GameState.Get<int>("day") - 1), 0);
     public static bool IsFlowerDay
     {
         get
@@ -98,4 +100,16 @@ public static class Day5
     }
     public static bool CareTreated => IsCareDay && GameState.Get<bool>(Day4Beach.MermaidTreatedKey, false);
     public static bool FlowersPicked => GameState.Get<bool>(FlowerMinigame.CompleteKey, false);
+
+    // Both ways of clicking the net should point to the first unfinished chore.
+    public static string FishingBlockedLine
+    {
+        get
+        {
+            if (IsFlowerDay && !FlowersPicked) return FlowersFirstLine;
+            if (IsCareDay && !CareTreated) return HerFirstLine;
+            if (Day8.LighthouseOwed) return Day8.LighthouseFirstLine;
+            return null;
+        }
+    }
 }

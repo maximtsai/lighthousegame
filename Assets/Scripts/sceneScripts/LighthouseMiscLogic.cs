@@ -33,7 +33,7 @@ public class LighthouseMiscLogic : MonoBehaviour
             GameState.Set(Day8.BreathLineKey, true);
             DialogueManager.ShowDialogueFromText(new string[]
             {
-                "That was two flights more than there are.",
+                "Six flights?## There's only four.",
                 "I need to catch my breath."
             });
         }

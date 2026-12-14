@@ -65630,7 +65630,7 @@ MonoBehaviour:
   openingSoundLoops: 1
   openingSoundVolume: 0.25
   openingFadeOut: 1.5
-  finishInPlace: 1
+  finishInPlace: 0
   finishDialogue:
 --- !u!4 &2076005904
 Transform:

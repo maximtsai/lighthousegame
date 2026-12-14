@@ -169,7 +169,8 @@ def is_dialogue(text):
 def found_in(src):
     found = []
     # Arrays of lines: ShowDialogueFromText, Dialogue.text, PickUpLines rows and the like
-    for m in re.finditer(r'new\s*(?:string\s*)?\[\s*\]\s*\{', src):
+    arrays = r'(?:new\s*(?:string\s*)?\[\s*\]|string\s*\[\s*\]\s+\w+\s*=)\s*\{'
+    for m in re.finditer(arrays, src):
         body_start = m.end() - 1
         body = src[body_start + 1:matching(src, body_start)]
         elements = split_top(body, ',')
@@ -180,6 +181,7 @@ def found_in(src):
     # Single lines: prompts, constants and properties named *Line, and local variables named *line*
     singles = [
         r'HandScratch\.Prompt\s*\(',
+        r'\byield\s+return\s+Say\s*\(',
         r'"ShowChoiceDialog"\s*,',
         r'const\s+string\s+\w*Line\w*\s*=',
         r'\b\w*Line\w*\s*(?:\([^)]*\))?\s*=>',

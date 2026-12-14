@@ -60,13 +60,13 @@ public class MiscObjectClick : MonoBehaviour
                 DialogueManager.ShowDialogueFromText(new string[] { Day5.FlowersFirstLine });
             else if (Day8.IsToday && !GameState.Get<bool>(Day8.LegsSeenKey, false))
             {
-                // Day 8: a proper look at her, flowers in hand. Her legs have burst.
+                // Day 8: a proper look at her after the field. Her legs have burst.
                 GameState.Set(Day8.LegsSeenKey, true);
                 Dialogue d = DialogueManager.ShowDialogueFromText(new string[]
                 {
                     "Her legs.## They've burst.",
-                    "It's all worms down there.",
-                    "The smell sticks in your throat.## Flowers won't cover this."
+                    "They're coming out of both legs now.",
+                    "You can taste it."
                 });
                 d.onDialogueEnd.AddListener(() => ClickPartnerBed());
             }
@@ -542,18 +542,9 @@ public class MiscObjectClick : MonoBehaviour
         {
         	DialogueManager.ShowDialogue(getDialogue("dock/gather_fish_done"));
 
-		} else if (Day5.IsCareDay && !Day5.CareTreated)
+		} else if (Day5.FishingBlockedLine is string hint)
         {
-            // Days 5 to 8: the net waits on her, not on the lighthouse
-            DialogueManager.ShowDialogueFromText(new string[] { Day5.HerFirstLine });
-		} else if (Day5.IsFlowerDay && !Day5.FlowersPicked)
-        {
-            // ...and on Days 6 to 8 her flowers come before that
-            DialogueManager.ShowDialogueFromText(new string[] { Day5.FlowersFirstLine });
-		} else if (Day8.LighthouseOwed)
-        {
-            // Day 8: once he's remembered the lighthouse, it comes first after all
-            DialogueManager.ShowDialogueFromText(new string[] { "The lighthouse first." });
+            DialogueManager.ShowDialogueFromText(new string[] { hint });
 		} else if (!Day4Beach.WorkDone)
         {
             DialogueManager.ShowDialogue(getDialogue("dock/gather_fish_not_yet"));

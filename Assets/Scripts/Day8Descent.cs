@@ -81,16 +81,13 @@ public class Day8Descent : MonoBehaviour
         yield return Say("Back down, then.");
 
         for (int f = 2; f < LoopBrickFrame; f++)
-        {
             yield return Step(f);
-            if (f == 5) yield return Say("Darker than it should be.");
-        }
         yield return Say("How many flights was that?");
 
         // The brick he passed on the way down, as if he hadn't. The arrow's gone.
         if (downArrow != null) downArrow.SetActive(false);
         yield return Step(LoopBrickFrame);
-        yield return Say("The loose brick.## I already passed it.");
+        yield return Say("The brick.## I already passed it.");
 
         // The walls come apart
         for (int f = BricksFallFrom; f < FacesFrom; f++)
@@ -99,7 +96,6 @@ public class Day8Descent : MonoBehaviour
             if (f % 2 == 0) MessageBus.Instance.Publish("PlaySound", "Brick Fall Out");
             else Footsteps();
             Show(f);
-            if (f == 13) yield return Say("They're all coming loose.");
         }
 
         // The walls are faces, flashing
@@ -116,8 +112,8 @@ public class Day8Descent : MonoBehaviour
         for (int f = DeadFrom; f < CamborneFrom; f++)
         {
             yield return Step(f);
-            if (f == DeadFrom) yield return Say("A boot.## Just the one.");
-            if (f == CamborneFrom - 1) yield return Say("And the bare foot to go with it.");
+            if (f == DeadFrom && TreasureSpot.WasFound("boot"))
+                yield return Say("That's the other one.");
         }
 
         // Something forms in the wall
