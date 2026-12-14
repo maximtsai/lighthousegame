@@ -327,7 +327,8 @@ public class MermaidMinigame : MonoBehaviour
     // left with.
     private int LimitFlowersToSupply(Phase phase)
     {
-        if (phase.tool != MermaidTool.Flowers || !Day5.IsFlowerDay)
+        // Standalone treatments have no field harvest. Keep every flower assigned in the scene.
+        if (finishInPlace || phase.tool != MermaidTool.Flowers || !Day5.IsFlowerDay)
             return phase.targets.Count;
 
         int kept = Mathf.Max(0, Day5.FlowersKeptToday);

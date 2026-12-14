@@ -20,6 +20,8 @@ public class MermaidWorm : MermaidTarget
     [SerializeField] private Sprite[] squirmFrames;
     [Tooltip("Optional second stage for a large worm. It takes another click to burst.")]
     [SerializeField] private Sprite[] halfFrames;
+    [Tooltip("Position adjustment for second-stage art drawn elsewhere on its sheet.")]
+    [SerializeField] private Vector2 halfStageOffset;
     [Tooltip("Saved, inactive worms released by the final burst.")]
     [SerializeField] private MermaidWorm[] releasedWorms;
     [Tooltip("Each worm has its own speed; the small ones are quicker.")]
@@ -69,6 +71,11 @@ public class MermaidWorm : MermaidTarget
 
     // Every worm hears about a burst, so the others can flinch.
     private static event System.Action<MermaidWorm> Burst;
+    private static readonly HashSet<MermaidWorm> activeWorms = new HashSet<MermaidWorm>();
+    [Header("Landing Space")]
+    [SerializeField] private Vector2[] alternateLandingCenters;
+    [SerializeField] private Rect landingFootprint;
+    private bool waitingForLanding;
 
     private enum Mood { Calm, Still, Frenzy }
 
@@ -117,6 +124,7 @@ public class MermaidWorm : MermaidTarget
 
     void OnEnable()
     {
+        activeWorms.Add(this);
         Burst += OnOtherBurst;
         squirmInterval = Random.Range(1.4f, 4.5f);
         nextSquirm = Time.time + Random.Range(0f, squirmInterval);
@@ -124,6 +132,7 @@ public class MermaidWorm : MermaidTarget
 
     void OnDisable()
     {
+        activeWorms.Remove(this);
         Burst -= OnOtherBurst;
         if (squirmAudio != null) squirmAudio.Stop();
         landingSplat = false;
@@ -286,7 +295,16 @@ public class MermaidWorm : MermaidTarget
             splatRenderer.transform.localPosition = splatRestPosition;
             splatRenderer.transform.localScale = splatRestScale;
         }
-        if (!half && halfFrames != null && halfFrames.Length > 0) half = true;
+        if (!half && halfFrames != null && halfFrames.Length > 0)
+        {
+            half = true;
+            // Move the second-stage art and hitbox together, while keeping this first splat
+            // at the original worm location. The final burst then follows the new outline.
+            restPosition += (Vector3)halfStageOffset;
+            originalMiddle -= halfStageOffset;
+            splatRestPosition -= (Vector3)halfStageOffset;
+            if (splatRenderer != null) splatRenderer.transform.localPosition = splatRestPosition;
+        }
         else popped = true;
         if (popped && half && splatRenderer != null)
             splatRenderer.transform.localPosition += (Vector3)(middle - originalMiddle);
@@ -400,7 +418,62 @@ public class MermaidWorm : MermaidTarget
         scattering = true;
         if (bodyCollider != null) bodyCollider.enabled = false;
         if (splatRenderer != null) splatRenderer.enabled = false;
-        StartCoroutine(Scatter(origin, index));
+        if (alternateLandingCenters != null && alternateLandingCenters.Length > 0)
+        {
+            waitingForLanding = true;
+            if (spriteRenderer != null) spriteRenderer.enabled = false;
+            StartCoroutine(ReserveAndScatter(origin, index));
+        }
+        else StartCoroutine(Scatter(origin, index));
+    }
+
+    private IEnumerator ReserveAndScatter(Vector3 origin, int index)
+    {
+        Vector2 source = transform.parent.InverseTransformPoint(origin);
+        Vector2 preferred = (Vector2)restPosition + landingFootprint.center;
+        var retry = new WaitForSeconds(0.05f);
+        while (true)
+        {
+            if (TryReserveLanding(preferred, source)) break;
+            bool reserved = false;
+            // Keep the intended upper-body/leg spread when there is room in that area.
+            for (int pass = 0; pass < 2 && !reserved; pass++)
+                foreach (Vector2 spot in alternateLandingCenters)
+                {
+                    if ((spot.y < 0f) != (preferred.y < 0f) && pass == 0) continue;
+                    if (TryReserveLanding(spot, source)) { reserved = true; break; }
+                }
+            if (reserved) break;
+            // A crowded body frees a spot as soon as another worm is removed.
+            yield return retry;
+        }
+        waitingForLanding = false;
+        yield return Scatter(origin, index);
+    }
+
+    private bool TryReserveLanding(Vector2 center, Vector2 source)
+    {
+        if (Vector2.Distance(center, source) < 0.65f) return false;
+        Rect candidate = new Rect(center - landingFootprint.size * 0.5f, landingFootprint.size);
+        candidate.xMin -= 0.08f; candidate.xMax += 0.08f;
+        candidate.yMin -= 0.08f; candidate.yMax += 0.08f;
+        foreach (var other in activeWorms)
+        {
+            if (other == this || other.minigame != minigame || other.popped || other.waitingForLanding) continue;
+            Rect occupied;
+            if (other.alternateLandingCenters != null && other.alternateLandingCenters.Length > 0)
+                occupied = new Rect((Vector2)other.restPosition + other.landingFootprint.position, other.landingFootprint.size);
+            else
+            {
+                Bounds bounds = other.BodyCollider.bounds;
+                Vector2 min = transform.parent.InverseTransformPoint(bounds.min);
+                Vector2 max = transform.parent.InverseTransformPoint(bounds.max);
+                occupied = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            }
+            if (candidate.Overlaps(occupied)) return false;
+        }
+        restPosition = new Vector3(center.x - landingFootprint.center.x, center.y - landingFootprint.center.y, restPosition.z);
+        return true;
     }
 
     private IEnumerator Scatter(Vector3 origin, int index)

@@ -1,9 +1,10 @@
 using UnityEngine;
 
-// Saved stench locations appear after grafting. An optional flower clears its own marker.
+// Saved flower markers appear after grafting or dressing. Each flower clears its marker.
 public class MermaidStench : MonoBehaviour
 {
     [SerializeField] private MermaidGraft graft;
+    [SerializeField] private MermaidBandage requiredPatch;
     [SerializeField] private MermaidBandage flower;
     [SerializeField] private SpriteRenderer art;
     [SerializeField] private Sprite[] frames;
@@ -16,7 +17,8 @@ public class MermaidStench : MonoBehaviour
     void LateUpdate()
     {
         if (art == null) return;
-        bool visible = graft != null && graft.IsComplete && (flower == null || !flower.IsApplied);
+        bool ready = (graft != null && graft.IsComplete) || (requiredPatch != null && requiredPatch.IsApplied);
+        bool visible = ready && (flower == null || !flower.IsApplied);
         visible = visible && frames != null && frames.Length > 0;
         if (!visibilityKnown || showing != visible)
         {
