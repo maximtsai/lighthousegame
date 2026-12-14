@@ -24,7 +24,7 @@ public static class TestDayBootstrap
         {
 #if UNITY_EDITOR
             int day = UnityEditor.EditorPrefs.GetInt(PrefKey, 0);
-            return day >= 1 && day <= 7;
+            return day >= 1 && day <= 8;
 #else
             return false;
 #endif
@@ -37,7 +37,7 @@ public static class TestDayBootstrap
     {
 #if UNITY_EDITOR
         int day = UnityEditor.EditorPrefs.GetInt(PrefKey, 0);
-        if (day < 1 || day > 7)
+        if (day < 1 || day > 8)
             return false;
 
         // Same setup a real playthrough reaches at the start of this day: reset, then run the

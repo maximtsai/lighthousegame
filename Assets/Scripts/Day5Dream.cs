@@ -7,6 +7,10 @@ using UnityEngine.UI;
 /// Day 5's dream, played over the bedroom before he wakes: she's asleep beside him, peaceful, and
 /// then she's a rotting corpse. The images come in as plain sprites (BedroomMiscLogic), so this
 /// works with placeholder art and takes the final art without code changes.
+///
+/// Day 8's dream picks up from it (PlayDay8): her bed is empty, something is under his, and the
+/// scare is red light flooding the room. With no art for her hand or her eyes yet, the red is the
+/// whole scare; give it a sprite and that shows instead.
 /// </summary>
 public class Day5Dream : MonoBehaviour
 {
@@ -18,7 +22,10 @@ public class Day5Dream : MonoBehaviour
     private Image black;
     private Image sleeping;
     private Image corpse;
+    private Image red;
     private Action onWake;
+    private string[] lines = { "She looks peaceful." };
+    private string seenKey = Day5.DreamSeenKey;
 
     public static void Play(Sprite sleepingSprite, Sprite corpseSprite, Action onWake)
     {
@@ -26,6 +33,27 @@ public class Day5Dream : MonoBehaviour
         Day5Dream dream = root.AddComponent<Day5Dream>();
         dream.onWake = onWake;
         dream.Build(sleepingSprite, corpseSprite);
+        dream.StartCoroutine(dream.DreamRoutine());
+    }
+
+    // Day 8: the empty bed in the dark, then the red. scareSprite is optional (her face peeking up
+    // from under the bed, once it's drawn).
+    public static void PlayDay8(Sprite emptyBedSprite, Sprite scareSprite, Action onWake)
+    {
+        GameObject root = new GameObject("Day8Dream");
+        Day5Dream dream = root.AddComponent<Day5Dream>();
+        dream.onWake = onWake;
+        dream.lines = new string[]
+        {
+            "Her bed is empty.",
+            "Something's breathing.## Under mine."
+        };
+        dream.seenKey = Day8.DreamSeenKey;
+        dream.Build(emptyBedSprite, scareSprite);
+        dream.red = dream.CreateImage("red", null, Vector2.zero, Vector2.one);
+        dream.red.color = new Color(0.75f, 0.02f, 0.02f, 0f);
+        // Under her face if there is one, so the red pours out around it
+        dream.red.transform.SetSiblingIndex(dream.corpse.transform.GetSiblingIndex());
         dream.StartCoroutine(dream.DreamRoutine());
     }
 
@@ -84,7 +112,7 @@ public class Day5Dream : MonoBehaviour
         yield return new WaitForSeconds(0.8f);
 
         bool lineDone = false;
-        Dialogue line = DialogueManager.ShowDialogueFromText(new string[] { "She looks peaceful." });
+        Dialogue line = DialogueManager.ShowDialogueFromText(lines);
         line.onDialogueEnd.AddListener(() => lineDone = true);
         while (!lineDone)
             yield return null;
@@ -94,14 +122,18 @@ public class Day5Dream : MonoBehaviour
 
         sleeping.enabled = false;
         corpse.enabled = corpse.sprite != null;
+        if (red != null)
+            SetAlpha(red, 0.85f);
         MessageBus.Instance.Publish("PlaySound", ScareSound);
         // Seen once, seen for good: the morning save is otherwise from before the dream
-        GameState.Set(Day5.DreamSeenKey, true);
-        SaveManager.SaveFlag(Day5.DreamSeenKey, true);
-        yield return Shake(corpse.rectTransform, 0.7f, 14f);
+        GameState.Set(seenKey, true);
+        SaveManager.SaveFlag(seenKey, true);
+        yield return Shake(red != null && corpse.sprite == null ? red.rectTransform : corpse.rectTransform, 0.7f, 14f);
 
         // Snap awake
         corpse.enabled = false;
+        if (red != null)
+            red.enabled = false;
         yield return new WaitForSeconds(0.8f);
         yield return Fade(black, 1f, 0f, 1.2f);
 

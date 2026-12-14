@@ -94,9 +94,9 @@ public class Navigation : MonoBehaviour
             return;
         }
 
-        // Days 5 and 6: once she's tended, the outdoor chores for her come before heading back in
-        // (weather, her fish, in task-list order; Day 6's flowers are already picked by then). Before
-        // she's tended he can go in to her.
+        // Days 5 to 8: once she's tended, the outdoor chores for her come before heading back in
+        // (weather, her fish, in task-list order; Days 6 to 8's flowers are already picked by then,
+        // and on Day 8 the lighthouse comes before her fish). Before she's tended he can go in to her.
         if (Day5.CareTreated)
         {
             string unfinished = null;
@@ -104,6 +104,8 @@ public class Navigation : MonoBehaviour
                 unfinished = "Weather first.";
             else if (Day5.IsFlowerDay && !Day5.FlowersPicked)
                 unfinished = Day5.FlowersFirstLine;
+            else if (Day8.LighthouseOwed)
+                unfinished = "The lighthouse first.";
             else if (!GameState.Get<bool>("gathered_fish"))
                 unfinished = "Her fish first.";
             if (unfinished != null)
@@ -147,8 +149,14 @@ public class Navigation : MonoBehaviour
             DialogueManager.ShowDialogueFromText(new string[] { Day4Beach.LighthouseSetAsideLine });
             return;
         }
-        // Days 5 and 6: the lighthouse goes untended, all day
-        if (Day5.IsCareDay)
+        // Day 8 on: he ran out of it, and he's not going back in
+        if (Day8.Fled)
+        {
+            DialogueManager.ShowDialogueFromText(new string[] { Day8.NotGoingBackLine });
+            return;
+        }
+        // Days 5 to 7: the lighthouse goes untended, all day. Day 8 too, until he remembers it.
+        if (Day5.IsCareDay && !Day8.Recalled)
         {
             DialogueManager.ShowDialogueFromText(new string[] { Day5.NextLighthouseLine() });
             return;

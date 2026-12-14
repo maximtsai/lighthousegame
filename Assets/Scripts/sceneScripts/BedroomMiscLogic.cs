@@ -21,6 +21,13 @@ public class BedroomMiscLogic : MonoBehaviour
              "of the dream uses Mermaid On Bed Night.")]
     [SerializeField] private Sprite day5DreamCorpse;
 
+    [Header("Day 8: Dream")]
+    [Tooltip("Her bed, empty, at night: the dream opens on it.")]
+    [SerializeField] private Sprite day8DreamEmptyBed;
+    [Tooltip("Optional: her face peeking up from under his bed, red light pouring out of her eyes. " +
+             "Without it the scare is a red flash.")]
+    [SerializeField] private Sprite day8DreamScare;
+
     private const string Day6FlashSeenKey = "day6_lighthouse_flash_seen";
     // At or below this the Day 6 flash comes in red. Same cut-off as the mirror's two lowest lines.
     private const int LowSanity = 0;
@@ -49,6 +56,10 @@ public class BedroomMiscLogic : MonoBehaviour
         Debug.Log("bedroom misc logic");
 
         BeginDay();
+
+        // Day 8: back from tending her, he remembers the lighthouse
+        if (Day8.IsToday && Day5.CareTreated && !GameState.Get<bool>(Day8.LighthouseRecalledKey, false))
+            RecallLighthouse();
 
         // Day 6 night: the lighthouse he's been ignoring flashes through the window
         if (GameState.Get<int>("day") == 6 && GameState.Get<bool>("is_nighttime")
@@ -139,8 +150,8 @@ public class BedroomMiscLogic : MonoBehaviour
         int day = GameState.Get<int>("day");
         Debug.Log("Begin day " + day);
 
-        // Day 5 wakes from its dream first, so the sound waits until then
-        if (day != Day5.Day)
+        // Days 5 and 8 wake from their dreams first, so the sound waits until then
+        if (day != Day5.Day && day != Day8.Day)
             PlayWakeupSound();
         switch (day)
         {
@@ -226,8 +237,67 @@ public class BedroomMiscLogic : MonoBehaviour
                 });
                 break;
             case 7:
+                // Day 6 again, only worse: flowers first, then her treatment (which starts by ripping
+                // off yesterday's rotted flowers and ends with fresh ones), then fish for her.
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_breakfast");
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_weather");
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_work");
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_flowers");
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_tend_her");
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_dinner");
+                MessageBus.Instance.Publish("AddTaskString", "generic/go_to_sleep");
+                // Yesterday's flowers, if he put any on her (FlowerMinigame.KeptKey on Day 6)
+                bool flowersYesterday = GameState.Get<int>("flowers_day6_kept", 0) > 0;
+                DialogueManager.ShowDialogueFromText(new string[]
+                {
+                    "Worse than yesterday.",
+                    flowersYesterday
+                        ? "The flowers have gone brown on her.## Fresh ones, then."
+                        : "Should've brought her flowers.## Today, then."
+                });
+                break;
+            case 8:
+                // Day 7's list. Once she's tended he remembers the lighthouse, and her fish is crossed
+                // out for it (RecallLighthouse).
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_breakfast");
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_weather");
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_work");
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_flowers");
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_tend_her");
+                MessageBus.Instance.Publish("AddTaskString", "generic/task_dinner");
+                MessageBus.Instance.Publish("AddTaskString", "generic/go_to_sleep");
+                // The dream picks up from Day 5's: her bed empty, something under his
+                System.Action wakeDay8 = () =>
+                {
+                    PlayWakeupSound();
+                    DialogueManager.ShowDialogueFromText(new string[]
+                    {
+                        "Cold sweat.## The sheets are soaked through.",
+                        "She's in her bed.## Where else would she be."
+                    });
+                };
+                if (GameState.Get<bool>(Day8.DreamSeenKey, false))
+                    wakeDay8();
+                else
+                    Day5Dream.PlayDay8(day8DreamEmptyBed, day8DreamScare, wakeDay8);
                 break;
         }
+    }
+
+    // Day 8: "Tend To Her" is done, so the rest of the day would be her fish. Not today.
+    private void RecallLighthouse()
+    {
+        GameState.Set(Day8.LighthouseRecalledKey, true);
+        Dialogue recall = DialogueManager.ShowDialogueFromText(new string[]
+        {
+            "That groaning this morning.",
+            "I haven't checked the lighthouse in days.## I'm in big trouble."
+        });
+        recall.onDialogueEnd.AddListener(() =>
+        {
+            MessageBus.Instance.Publish("CompleteTask", "task_fish");
+            MessageBus.Instance.Publish("AddTaskStringImportant", "generic/task_lighthouse");
+        });
     }
 
     private void ShowDay3Dialogue()

@@ -27,7 +27,7 @@ public class OutdoorsMiscLogic : MonoBehaviour
     // needed at night: by day the separate light is just switched off instead.
     [SerializeField] private Sprite blackoutSprite;
 
-    [Header("Day 6 Flower Field")]
+    [Header("Day 6 to 8 Flower Field")]
     // Click area over the meadow that leads into the flower minigame, in world units. It sits
     // behind the scene's own clickables (z -1) and the treasure, so it only catches open grass.
     [SerializeField] private Vector2 day5FieldCenter = new Vector2(-0.6f, -1.0f);
@@ -102,13 +102,23 @@ public class OutdoorsMiscLogic : MonoBehaviour
             }
         }
 
-        // Days 5 and 6: fish for her instead of the lighthouse. Day 6 also has her flowers to pick.
+        // Days 5 to 8: fish for her instead of the lighthouse. Days 6 to 8 also have her flowers to pick.
         if (Day5.IsCareDay)
         {
             if (Day5.IsFlowerDay)
                 SpawnFlowerField();
             if (!GameState.Get<bool>(Day5.WorkReplacedKey, false))
                 ReplaceWorkWithFish(nearlyDark);
+        }
+
+        if (Day8.IsToday)
+        {
+            // Back from the field with her flowers: the lighthouse groans, the way it never has
+            if (Day5.FlowersPicked && !GameState.Get<bool>(Day8.CreakHeardKey, false))
+                StartCoroutine(Day8CreakRoutine());
+            // Out of the lighthouse at a run
+            if (Day8.Fled && !GameState.Get<bool>(Day8.FledLineShownKey, false))
+                StartCoroutine(Day8FledRoutine());
         }
 
         // Initialize Weather Button
@@ -120,14 +130,16 @@ public class OutdoorsMiscLogic : MonoBehaviour
 
 
 
-    // Days 5 and 6: the first time he steps out, the day's work is crossed off for her fish
+    // Days 5 to 8: the first time he steps out, the day's work is crossed off for her fish
     private void ReplaceWorkWithFish(Dialogue showAfter)
     {
         GameState.Set(Day5.WorkReplacedKey, true);
         MessageBus.Instance.Publish("CompleteTask", "task_work");
         MessageBus.Instance.Publish("AddTaskBefore", "generic/task_fish_her", "task_dinner");
 
-        string[] lines = { "No lighthouse today.", "Fish for her instead." };
+        string[] lines = Day8.IsToday
+            ? new string[] { "The lighthouse can wait.## Again.", "Fish for her." }
+            : new string[] { "No lighthouse today.", "Fish for her instead." };
         System.Action line = () => DialogueManager.ShowDialogueFromText(lines);
         if (showAfter != null)
             showAfter.onDialogueEnd.AddListener(() => line());
@@ -170,9 +182,46 @@ public class OutdoorsMiscLogic : MonoBehaviour
         }
     }
 
+    // Day 8: once whatever's on screen has been said, a long creak and break from the lighthouse
+    private IEnumerator Day8CreakRoutine()
+    {
+        GameState.Set(Day8.CreakHeardKey, true);
+        yield return new WaitForSeconds(0.6f);
+        while (DialogueManager.DialogueIsOpen())
+            yield return null;
+        yield return new WaitForSeconds(0.4f);
+
+        MessageBus.Instance.Publish("PlaySound", "door_creak_long");
+        yield return new WaitForSeconds(0.5f);
+        MessageBus.Instance.Publish("PlaySound", "wood_creak");
+        yield return new WaitForSeconds(1.2f);
+        DialogueManager.ShowDialogueFromText(new string[]
+        {
+            "That came from the lighthouse.",
+            "It's never made that sound before."
+        });
+    }
+
+    // Day 8: he's run out of the lighthouse. Her fish, crossed out for it, is back on the list.
+    private IEnumerator Day8FledRoutine()
+    {
+        GameState.Set(Day8.FledLineShownKey, true);
+        yield return new WaitForSeconds(0.5f);
+        while (DialogueManager.DialogueIsOpen())
+            yield return null;
+
+        Dialogue fled = DialogueManager.ShowDialogueFromText(new string[]
+        {
+            Day8.NotGoingBackLine,
+            "I just need to take care of her."
+        });
+        fled.onDialogueEnd.AddListener(() =>
+            MessageBus.Instance.Publish("AddTaskBefore", "generic/task_fish_her", "task_dinner"));
+    }
+
     private void ClickFlowerField()
     {
-        // Day 6: picked before her treatment, which ends with putting them on her
+        // Days 6 to 8: picked before her treatment, which ends with putting them on her
         if (Day5.FlowersPicked)
             DialogueManager.ShowDialogueFromText(new string[] { "That's enough flowers for today." });
         else

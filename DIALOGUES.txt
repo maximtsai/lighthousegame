@@ -358,10 +358,30 @@ FILE: Assets/Scripts/Day5.cs
   She needs tending first.
   Her first.
   Her flowers first.
+  Two nights.## Nothing happened.
+  It doesn't need me.
+  It's held up this long.
 
 [Code - Day5Dream]
 FILE: Assets/Scripts/Day5Dream.cs
   She looks peaceful.
+  Her bed is empty.
+  Something's breathing.## Under mine.
+
+[Code - Day8]
+FILE: Assets/Scripts/Day8.cs
+  I'm not going back in there.
+
+[Code - Day8Descent]
+FILE: Assets/Scripts/Day8Descent.cs
+  Back down, then.
+  Darker than it should be.
+  How many flights was that?
+  The loose brick.## I already passed it.
+  They're all coming loose.
+  A boot.## Just the one.
+  And the bare foot to go with it.
+  Camborne.
 
 [Code - FishingMinigame]
 FILE: Assets/Scripts/FishingMinigame.cs
@@ -369,6 +389,7 @@ FILE: Assets/Scripts/FishingMinigame.cs
   You let the caught fishes go.
   One to eat.## One to skin.
   Tomorrow's problem.
+  The lighthouse first.
 
 [Code - FlowerMinigame]
 FILE: Assets/Scripts/FlowerMinigame.cs
@@ -404,6 +425,12 @@ FILE: Assets/Scripts/MiscObjectClick.cs
   Nothing covers the smell.
   The flowers aren't helping.
   Could be worse.
+  It's getting worse.
+  At least she's in her own bed.
+  Her legs.## They've burst.
+  It's all worms down there.
+  The smell sticks in your throat.## Flowers won't cover this.
+  The lighthouse first.
   You lay her down in Camborne's bed.
   She's covered in barnacles.## I have to clean her up.
   Not my bed.## Camborne's.
@@ -416,6 +443,10 @@ FILE: Assets/Scripts/MiscObjectClick.cs
   You fall asleep to the sound of it...
   You can still smell her.
   You drift off anyway...
+  The smell is in the sheets now.
+  You breathe through your mouth until you're asleep...
+  You can still hear the stairs.
+  You keep the light on until you're asleep...
   You don't feel like fish for dinner tonight.
   You let the caught fishes go.
   No more ships are coming.
@@ -446,6 +477,7 @@ FILE: Assets/Scripts/Navigation.cs
   The weather has undone your shoddy grave.## Go fix your mistake.
   Wait.
   Has that crack above the door always been there?
+  The lighthouse first.
 
 [Code - OutdoorsMiscLogic]
 FILE: Assets/Scripts/OutdoorsMiscLogic.cs
@@ -454,6 +486,11 @@ FILE: Assets/Scripts/OutdoorsMiscLogic.cs
   Lightning, probably.
   The lighthouse is flickering.
   Eh.## Good enough.
+  The lighthouse can wait.## Again.
+  Fish for her.
+  That came from the lighthouse.
+  It's never made that sound before.
+  I just need to take care of her.
 
 [Code - ScissorsCloseUp]
 FILE: Assets/Scripts/ScissorsCloseUp.cs
@@ -478,6 +515,13 @@ FILE: Assets/Scripts/sceneScripts/BedroomMiscLogic.cs
   Something is wriggling out of her legs.
   The smell wakes you.## It's her.
   Flowers might cover it.
+  Worse than yesterday.
+  The flowers have gone brown on her.## Fresh ones, then.
+  Should've brought her flowers.## Today, then.
+  Cold sweat.## The sheets are soaked through.
+  She's in her bed.## Where else would she be.
+  That groaning this morning.
+  I haven't checked the lighthouse in days.## I'm in big trouble.
   You take a look at your hand.
   Feels like bugs are crawling underneath it.
   Scratch your hand?
@@ -489,6 +533,13 @@ FILE: Assets/Scripts/sceneScripts/LHFloorScript.cs
   It's dim and you grope around in the dark.
   Nothing.## But you heard them fall...
   Nope, the scissors definitely aren't down here.
+  Colder in here than outside.
+  The stairs go up further than they used to.
+
+[Code - LighthouseMiscLogic]
+FILE: Assets/Scripts/sceneScripts/LighthouseMiscLogic.cs
+  That was two flights more than there are.
+  I need to catch my breath.
 
 [Code - SinkScript]
 FILE: Assets/Scripts/sceneScripts/SinkScript.cs

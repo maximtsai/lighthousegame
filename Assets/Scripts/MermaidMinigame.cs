@@ -9,6 +9,9 @@ using UnityEngine;
 // Day 5:  pop worms (gloves), remove dirty bandages (gloves), clean pus (alcohol), peel the fish,
 //         drag the fish skin on as a graft, stitch the graft (fish bones), bandage.
 // Day 6:  the same treatment with more worms and leg grafts, followed by placing flowers.
+// Day 7:  even more worms, the rotted flowers ripped off, then the treatment again (arm and neck
+//         grafts) and fresh flowers.
+// Day 8:  no treatment of its own yet, so MermaidDaySelector shows Day 7's again.
 //
 // Each phase raises the tray with only its own tool lit. Pick it up and the tray drops, that
 // phase's targets become clickable, and once they're all treated the task completes and the
@@ -83,7 +86,7 @@ public class MermaidMinigame : MonoBehaviour
     private int stepsDone;
     private int stepsTotal;
     private int soundRotate;
-    // Day 6: how many flowers there were when it was fewer than the spots, otherwise -1
+    // Days 6 and 7: how many spots the flowers covered when it was fewer than all of them, otherwise -1
     private int flowersShort = -1;
     private AudioClip[] shuffledSounds;
 
@@ -238,7 +241,7 @@ public class MermaidMinigame : MonoBehaviour
             return;
         }
 
-        // Day 6: no flowers kept for her that morning means nothing to place, so the step is skipped
+        // Days 6 and 7: no flowers kept for her that morning means nothing to place, so the step is skipped
         if (LimitFlowersToSupply(phase) == 0)
         {
             if (!string.IsNullOrEmpty(phase.taskId))
@@ -303,14 +306,19 @@ public class MermaidMinigame : MonoBehaviour
         else Finish();
     }
 
-    // Day 6: she gets one spot covered for each flower he kept for her in the field that morning. The
-    // rest stay bare. Returns how many targets the phase is left with.
+    // Days 6 and 7: she gets her spots covered in proportion to the flowers he kept for her in the
+    // field that morning: one spot a flower on Day 6 (10 spots), a little more on Day 7 (14), so the
+    // whole field covers her either way. The rest stay bare. Returns how many targets the phase is
+    // left with.
     private int LimitFlowersToSupply(Phase phase)
     {
-        if (phase.tool != MermaidTool.Flowers || GameState.Get<int>("day", 1) != 6)
+        if (phase.tool != MermaidTool.Flowers || !Day5.IsFlowerDay)
             return phase.targets.Count;
 
-        int supply = Mathf.Max(0, GameState.Get<int>(Day5.FlowersKeptKey, 0));
+        int kept = Mathf.Max(0, Day5.FlowersKeptToday);
+        int supply = kept >= Day5.FieldFlowers
+            ? phase.targets.Count
+            : Mathf.RoundToInt(kept * (float)phase.targets.Count / Day5.FieldFlowers);
         if (supply < phase.targets.Count)
         {
             flowersShort = supply;
@@ -362,7 +370,7 @@ public class MermaidMinigame : MonoBehaviour
                 });
         }
 
-        // Days 4 to 6: she's been tended to for the day
+        // Days 4 to 8: she's been tended to for the day
         int day = GameState.Get<int>("day", 1);
         if (day == 4 || Day5.IsCareDay)
             MessageBus.Instance.Publish("CompleteTask", "task_tend_her");

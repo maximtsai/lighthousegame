@@ -63,6 +63,12 @@ public static class TestDayTool
     [MenuItem("Tools/Lighthouse/Test Day/Day 7", true)]
     public static bool SetDay7Validate() => ValidateDayItem(7);
 
+    [MenuItem("Tools/Lighthouse/Test Day/Day 8", false, 27)]
+    public static void SetDay8() => SetDay(8);
+
+    [MenuItem("Tools/Lighthouse/Test Day/Day 8", true)]
+    public static bool SetDay8Validate() => ValidateDayItem(8);
+
     private static bool ValidateDayItem(int day)
     {
         Menu.SetChecked("Tools/Lighthouse/Test Day/Day " + day, GetForcedDay() == day);

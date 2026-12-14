@@ -27,6 +27,18 @@ public class LHFloorScript : MonoBehaviour
             StartCoroutine(PlaySoundDelayedRoutine(finishLoop, 0.2f, true, 0.01f));
         }
 
+        // Day 8: back in after three days away, and it's not how he left it
+        if (Day8.IsToday && !GameState.Get<bool>("lighthouse_fixed")
+            && !GameState.Get<bool>(Day8.FloorSeenKey, false))
+        {
+            GameState.Set(Day8.FloorSeenKey, true);
+            DialogueManager.ShowDialogueFromText(new string[]
+            {
+                "Colder in here than outside.",
+                "The stairs go up further than they used to."
+            });
+        }
+
         // Day 3: if the scissors went missing, show search dialogue. They're really stuck in the wall
         // on the way back up (see LighthouseScissors), so this search never finds them.
         if (GameState.Get<int>("day") == 3 && GameState.Get<bool>("scissorsDrop", false))

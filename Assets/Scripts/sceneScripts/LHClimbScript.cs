@@ -53,6 +53,46 @@ public class LHClimbScript : MonoBehaviour
             GameState.Set(LighthouseBrick.FellOnEntryKey, false);
             PlayBrickDrop();
         }
+
+        // Day 8: the lighthouse is fixed, and the way down doesn't end
+        if (Day8.DescentDue && !LighthouseClimb.GoingUp)
+            Day8Descent.Play(this);
+    }
+
+    // Day 8's descent: the screen's own objects all go, and its frames take over the background
+    public void HideScreens()
+    {
+        Transform[] transforms = FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (Transform t in transforms)
+        {
+            if (t.gameObject.scene == gameObject.scene && IsScreenObject(t.name))
+                t.gameObject.SetActive(false);
+        }
+    }
+
+    public GameObject FindScreenObject(string name)
+    {
+        Transform[] transforms = FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (Transform t in transforms)
+        {
+            if (t.gameObject.scene == gameObject.scene && t.name == name)
+                return t.gameObject;
+        }
+        return null;
+    }
+
+    public SpriteRenderer Background
+    {
+        get
+        {
+            if (background == null)
+            {
+                GameObject bgObject = GameObject.Find("background");
+                if (bgObject != null)
+                    background = bgObject.GetComponent<SpriteRenderer>();
+            }
+            return background;
+        }
     }
 
     // Every brick outline does the same thing, so they share one listener here rather than

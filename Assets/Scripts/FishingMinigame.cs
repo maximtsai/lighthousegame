@@ -225,16 +225,22 @@ public class FishingMinigame : MonoBehaviour
                 return;
             }
 
-            // Days 5 and 6: the net waits on her, not on the lighthouse
+            // Days 5 to 8: the net waits on her, not on the lighthouse
             if (Day5.IsCareDay && !Day5.CareTreated)
             {
                 DialogueManager.ShowDialogueFromText(new string[] { Day5.HerFirstLine });
                 return;
             }
-            // ...and on Day 6 her flowers come before that
+            // ...and on Days 6 to 8 her flowers come before that
             if (Day5.IsFlowerDay && !Day5.FlowersPicked)
             {
                 DialogueManager.ShowDialogueFromText(new string[] { Day5.FlowersFirstLine });
+                return;
+            }
+            // Day 8: once he's remembered the lighthouse, it comes first after all
+            if (Day8.LighthouseOwed)
+            {
+                DialogueManager.ShowDialogueFromText(new string[] { "The lighthouse first." });
                 return;
             }
 
@@ -846,8 +852,9 @@ public class FishingMinigame : MonoBehaviour
         MessageBus.Instance.Publish("CompleteTask", "task_fish");
         if (GetCurrentDay() == 2)
             DialogueManager.ShowDialogueFromText(new string[] { "You don't feel like fish for dinner tonight.", "You let the caught fishes go." });
-        // Days 5 and 6: the skin fish is set aside for her next treatment (Day5.FishSetAsideKey)
-        else if (Day5.IsCareDay)
+        // Days 5 to 7: the skin fish is set aside for her next treatment (Day5.FishSetAsideKey).
+        // Day 9's treatment has no graft, so Day 8's net is just dinner.
+        else if (GameState.FishIsForTreatment(GetCurrentDay()))
         {
             GameState.Set(Day5.FishSetAsideKey, GetCurrentDay());
             DialogueManager.ShowDialogueFromText(new string[]

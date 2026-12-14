@@ -50,14 +50,26 @@ public class MiscObjectClick : MonoBehaviour
             return;
         }
 
-        // Days 5 and 6: the worms first thing (on Day 6, once her flowers are picked to finish with),
-        // then she rests while he sees to the rest of the day for her
+        // Days 5 to 8: the worms first thing (on Days 6 to 8, once her flowers are picked to finish
+        // with), then she rests while he sees to the rest of the day for her
         if (Day5.IsCareDay)
         {
             if (Day5.CareTreated)
                 DialogueManager.ShowDialogueFromText(NightBesideHerLines());
             else if (Day5.IsFlowerDay && !Day5.FlowersPicked)
                 DialogueManager.ShowDialogueFromText(new string[] { Day5.FlowersFirstLine });
+            else if (Day8.IsToday && !GameState.Get<bool>(Day8.LegsSeenKey, false))
+            {
+                // Day 8: a proper look at her, flowers in hand. Her legs have burst.
+                GameState.Set(Day8.LegsSeenKey, true);
+                Dialogue d = DialogueManager.ShowDialogueFromText(new string[]
+                {
+                    "Her legs.## They've burst.",
+                    "It's all worms down there.",
+                    "The smell sticks in your throat.## Flowers won't cover this."
+                });
+                d.onDialogueEnd.AddListener(() => ClickPartnerBed());
+            }
             else if (GameState.Get<int>(Day5.FishSetAsideKey, 0) == GameState.Get<int>("day") - 1)
             {
                 // The skin fish he set aside at the net yesterday goes into this morning's graft
@@ -95,7 +107,7 @@ public class MiscObjectClick : MonoBehaviour
     }
     private const string BowlTriedKey = "day6_bowl_tried";
 
-    // Days 5 and 6, once she's tended: by day she's resting, by night he lingers a little longer
+    // Days 5 to 8, once she's tended: by day she's resting, by night he lingers a little longer
     private static string[] NightBesideHerLines()
     {
         bool bowl = GameState.Get<int>("day") == 6 && GameState.Get<bool>(Day5.BreakfastForHerKey, false);
@@ -126,10 +138,16 @@ public class MiscObjectClick : MonoBehaviour
                 "She's quiet.",
                 "Smells sweet.## Like old fruit."
             };
+        if (Day8.IsToday)
+            return new string[]
+            {
+                Day5.NoFlowersOnHer ? "Nothing covers the smell." : "The flowers aren't helping.",
+                "At least she's in her own bed."
+            };
         return new string[]
         {
             Day5.NoFlowersOnHer ? "Nothing covers the smell." : "The flowers aren't helping.",
-            "Could be worse."
+            GameState.Get<int>("day") == 7 ? "It's getting worse." : "Could be worse."
         };
     }
 
@@ -239,6 +257,22 @@ public class MiscObjectClick : MonoBehaviour
                 {
                     "You can still smell her.",
                     "You drift off anyway..."
+                });
+                sleepDialogue.onDialogueEnd.AddListener(GotoNextDay);
+            } else if (day == 7)
+            {
+                Dialogue sleepDialogue = DialogueManager.ShowDialogueFromText(new string[]
+                {
+                    "The smell is in the sheets now.",
+                    "You breathe through your mouth until you're asleep..."
+                });
+                sleepDialogue.onDialogueEnd.AddListener(GotoNextDay);
+            } else if (day == Day8.Day)
+            {
+                Dialogue sleepDialogue = DialogueManager.ShowDialogueFromText(new string[]
+                {
+                    "You can still hear the stairs.",
+                    "You keep the light on until you're asleep..."
                 });
                 sleepDialogue.onDialogueEnd.AddListener(GotoNextDay);
             }
@@ -412,7 +446,10 @@ public class MiscObjectClick : MonoBehaviour
             SceneManager.LoadScene(GameConsts.BEDROOMSCENE);
         };
 
-        if (newDay == 4)
+        // Day 8's dream plays in the bedroom (Day5Dream.PlayDay8), like Day 5's. Day 9's isn't
+        // written yet, and the default below would replay Day 2's, so it opens straight on the
+        // morning for now.
+        if (newDay == 4 || newDay == Day8.Day || newDay == 9)
         {
             startNewDay();
             return;
@@ -507,12 +544,16 @@ public class MiscObjectClick : MonoBehaviour
 
 		} else if (Day5.IsCareDay && !Day5.CareTreated)
         {
-            // Days 5 and 6: the net waits on her, not on the lighthouse
+            // Days 5 to 8: the net waits on her, not on the lighthouse
             DialogueManager.ShowDialogueFromText(new string[] { Day5.HerFirstLine });
 		} else if (Day5.IsFlowerDay && !Day5.FlowersPicked)
         {
-            // ...and on Day 6 her flowers come before that
+            // ...and on Days 6 to 8 her flowers come before that
             DialogueManager.ShowDialogueFromText(new string[] { Day5.FlowersFirstLine });
+		} else if (Day8.LighthouseOwed)
+        {
+            // Day 8: once he's remembered the lighthouse, it comes first after all
+            DialogueManager.ShowDialogueFromText(new string[] { "The lighthouse first." });
 		} else if (!Day4Beach.WorkDone)
         {
             DialogueManager.ShowDialogue(getDialogue("dock/gather_fish_not_yet"));

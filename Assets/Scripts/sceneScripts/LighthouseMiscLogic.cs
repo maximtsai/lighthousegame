@@ -25,6 +25,18 @@ public class LighthouseMiscLogic : MonoBehaviour
             MessageBus.Instance.Publish("CompleteTask", "task_finish_maintenance");
             MessageBus.Instance.Publish("AddTaskBefore", "generic/task_lighthouse", "task_fish");
         }
+
+        // Day 8: up at last, two flights later than he should be
+        if (Day8.IsToday && GameState.Get<bool>(Day8.ExtraFlightsClimbedKey, false)
+            && !GameState.Get<bool>(Day8.BreathLineKey, false))
+        {
+            GameState.Set(Day8.BreathLineKey, true);
+            DialogueManager.ShowDialogueFromText(new string[]
+            {
+                "That was two flights more than there are.",
+                "I need to catch my breath."
+            });
+        }
     }
 
     private bool IsTaskActive(string taskId)

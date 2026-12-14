@@ -392,6 +392,8 @@ MonoBehaviour:
   mermaidOnBedOutline: {fileID: 21300000, guid: 5cad5c0d261c436fa26e9f34b8cdfcc3, type: 3}
   mermaidOnBedPosition: {x: -2.8, y: -0.1, z: -1.1}
   day5DreamCorpse: {fileID: 21300000, guid: aa2577a78b8baf3419fb3f75dee09396, type: 3}
+  day8DreamEmptyBed: {fileID: 616183948170407732, guid: a9355c073a69ec14eb4dcf6ee15cbe4b, type: 3}
+  day8DreamScare: {fileID: 0}
 --- !u!4 &234607255
 Transform:
   m_ObjectHideFlags: 0

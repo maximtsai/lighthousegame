@@ -762,6 +762,62 @@ MonoBehaviour:
       hoverOutlineSprite: {fileID: 0}
       displayScale: 1
       openingOnly: 0
+  - day: 8
+    items:
+    - itemName: Rotten Fish
+      sprite: {fileID: 21300000, guid: d616112f927968944a927d4407187d53, type: 3}
+      overlaySprite: {fileID: 0}
+      revealSprite: {fileID: 0}
+      isGoodFish: 0
+      isGraftFish: 0
+      hoverOutlineSprite: {fileID: 0}
+      displayScale: 1
+      openingOnly: 0
+    - itemName: Worms
+      sprite: {fileID: 21300000, guid: cf60cc1c38b844b4d9e1b79f4c0826cd, type: 3}
+      overlaySprite: {fileID: 0}
+      revealSprite: {fileID: 0}
+      isGoodFish: 0
+      isGraftFish: 0
+      hoverOutlineSprite: {fileID: 0}
+      displayScale: 1
+      openingOnly: 0
+    - itemName: Seaweed
+      sprite: {fileID: 21300000, guid: e13862e84a48e0d488507bcb007b39e3, type: 3}
+      overlaySprite: {fileID: 0}
+      revealSprite: {fileID: 0}
+      isGoodFish: 0
+      isGraftFish: 0
+      hoverOutlineSprite: {fileID: 0}
+      displayScale: 1
+      openingOnly: 0
+    - itemName: Rotten Seaweed
+      sprite: {fileID: 21300000, guid: 69c2ce4604b0f1242a915dea8aa45ea1, type: 3}
+      overlaySprite: {fileID: 0}
+      revealSprite: {fileID: 0}
+      isGoodFish: 0
+      isGraftFish: 0
+      hoverOutlineSprite: {fileID: 0}
+      displayScale: 1
+      openingOnly: 0
+    - itemName: Can
+      sprite: {fileID: 21300000, guid: 2f6b126e1f24d6847ae4d0b379cbfaa0, type: 3}
+      overlaySprite: {fileID: 0}
+      revealSprite: {fileID: 0}
+      isGoodFish: 0
+      isGraftFish: 0
+      hoverOutlineSprite: {fileID: 0}
+      displayScale: 1
+      openingOnly: 0
+    - itemName: Food Fish
+      sprite: {fileID: 21300000, guid: 75106a57526cedc438f93fab2883f8b6, type: 3}
+      overlaySprite: {fileID: 0}
+      revealSprite: {fileID: 0}
+      isGoodFish: 1
+      isGraftFish: 0
+      hoverOutlineSprite: {fileID: 0}
+      displayScale: 1
+      openingOnly: 0
   fallbackCatch:
     day: 1
     items:
