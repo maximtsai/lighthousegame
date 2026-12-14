@@ -2,6 +2,10 @@
 
 *Source: the "Final writing for real real" section of the Lighthouse Outline Development doc (snapshot 15 Nov 2026). Earlier drafts in that doc ("Finalized Writing", the week-by-week outlines, the thought dump) are superseded and not used here. Dialogue is placeholder and subject to change. Anything the latest writing leaves undecided is listed under [Open Questions](#8-open-questions).*
 
+**Team links**
+- [Lighthouse Outline Development](https://docs.google.com/document/d/1PkingPFccjMVnOVLYKO4M5qtbCkvvSjdP8L2ev-c4v0/edit?tab=t.apgb2xmj78w5) (Google Doc): story outline and writing; the source for this GDD.
+- [Color (FINAL)](https://drive.google.com/drive/folders/1TT6T89HfX2QmvhvTIy1rBBC74vH5l74t) (Google Drive folder): final art assets (rooms, minigames, endings, UI, animation).
+
 ## 1. Game Overview
 - **Title:** Lighthouse
 - **Genre:** Psychological Horror / Point-and-Click Narrative
